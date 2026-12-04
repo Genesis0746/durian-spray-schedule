@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ตารางการพ่นยาทุเรียน</title>
+  <title>คู่มือทุเรียน</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#296e1c" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="พ่นยาทุเรียน" />
-  <link id="dynamic-favicon-svg" rel="icon" type="image/svg+xml" href="./icon.svg?v=4" />
-  <link id="dynamic-icon-192" rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=4" />
-  <link id="dynamic-icon-512" rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=4" />
-  <link id="dynamic-apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=4" />
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./icon-180.png?v=4" />
+  <meta name="apple-mobile-web-app-title" content="คู่มือทุเรียน" />
+  <link id="dynamic-favicon-svg" rel="icon" type="image/svg+xml" href="./icon.svg?v=5" />
+  <link id="dynamic-icon-192" rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=5" />
+  <link id="dynamic-icon-512" rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=5" />
+  <link id="dynamic-apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=5" />
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./icon-180.png?v=5" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -101,7 +101,7 @@
           </div>
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-xl sm:text-2xl font-bold tracking-tight">ตารางการพ่นยาทุเรียน</h1>
+              <h1 class="text-xl sm:text-2xl font-bold tracking-tight">คู่มือทุเรียน</h1>
               <span class="text-xs bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full font-medium">
                 GitHub Pages Ready • LocalStorage
               </span>
@@ -600,7 +600,7 @@
   <footer class="bg-bark-900 text-bark-100 mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
       <div>
-        <p class="font-semibold text-white">ตารางการพ่นยาทุเรียน</p>
+        <p class="font-semibold text-white">คู่มือทุเรียน</p>
         <p class="text-bark-100/80 text-xs mt-0.5">รันบน GitHub Pages ได้ทันทีแบบไฟล์เดียว (<code class="text-amber-300">index.html</code>)</p>
       </div>
       <div class="text-xs text-amber-300/90">ตรวจสอบฉลากและคำแนะนำกรมวิชาการเกษตรก่อนใช้สารทุกครั้ง</div>
@@ -1726,7 +1726,7 @@
 
     function exportLogsJSON() {
       const logs = loadLogs();
-      const blob = new Blob([JSON.stringify({ app: 'ตารางการพ่นยาทุเรียน', exportedAt: new Date().toISOString(), logs }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ app: 'คู่มือทุเรียน', exportedAt: new Date().toISOString(), logs }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
