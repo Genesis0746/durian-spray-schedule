@@ -10,8 +10,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="พ่นยาทุเรียน" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link id="dynamic-favicon-svg" rel="icon" type="image/svg+xml" href="./icon.svg?v=4" />
+  <link id="dynamic-icon-192" rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=4" />
+  <link id="dynamic-icon-512" rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=4" />
+  <link id="dynamic-apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=4" />
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./icon-180.png?v=4" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1570,6 +1573,56 @@
       document.getElementById('next-spray-preview').textContent = nextISO ? `${formatThaiDate(nextISO)} (+${intervalVal} วัน)` : '-';
     }
 
+    function applyRasterAppIconsFromSVG() {
+      try {
+        const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+          <defs>
+            <linearGradient id="gLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#67c651" />
+              <stop offset="100%" stop-color="#296e1c" />
+            </linearGradient>
+            <linearGradient id="gBug" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fbbf24" />
+              <stop offset="100%" stop-color="#d97706" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="#1f4919" />
+          <path d="M11 47 C13 22, 34 10, 54 11 C52 31, 39 51, 15 52 Z" fill="url(#gLeaf)" stroke="#e4f6df" stroke-width="2" />
+          <path d="M13 49 Q33 32 52 13" fill="none" stroke="#e4f6df" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M25 39 L21 28 M33 32 L30 20 M41 25 L40 15 M27 38 L39 41 M35 31 L46 33" fill="none" stroke="#c7ecbe" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M32 33 L26 24 M37 35 L45 28 M36 39 L44 44 M31 39 L23 45" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round" />
+          <ellipse cx="34" cy="36" rx="6.8" ry="4.6" transform="rotate(-25 34 36)" fill="url(#gBug)" stroke="#451a03" stroke-width="1.5" />
+          <circle cx="39.5" cy="33" r="3.3" fill="#78350f" stroke="#451a03" stroke-width="1.3" />
+          <path d="M41.5 30.8 L47 25.5 M42.5 33 L49 32" fill="none" stroke="#fef3c7" stroke-width="1.5" stroke-linecap="round" />
+        </svg>`;
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const img = new Image();
+        img.onload = function () {
+          try {
+            ctx.clearRect(0, 0, 512, 512);
+            ctx.drawImage(img, 0, 0, 512, 512);
+            const pngUrl = canvas.toDataURL('image/png');
+            const icon192 = document.getElementById('dynamic-icon-192');
+            const icon512 = document.getElementById('dynamic-icon-512');
+            const appleLink = document.getElementById('dynamic-apple-touch-icon');
+            if (icon192) icon192.href = pngUrl;
+            if (icon512) icon512.href = pngUrl;
+            if (appleLink) appleLink.href = pngUrl;
+          } catch (canvasErr) {
+            console.warn('Could not convert SVG icon to PNG:', canvasErr);
+          }
+        };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+      } catch (err) {
+        console.warn('Icon initialization skipped:', err);
+      }
+    }
+
     function renderLogs() {
       const logs = loadLogs();
       const sortedLogs = [...logs].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -1731,6 +1784,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
+      applyRasterAppIconsFromSVG();
       applyPreset(['young'], ['thrips'], []);
       selectNutritionStage('young');
       renderEncyclopedia();
