@@ -2,25 +2,12 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>คู่มือทุเรียน</title>
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#296e1c" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="คู่มือทุเรียน" />
-  <link id="dynamic-favicon-svg" rel="icon" type="image/svg+xml" href="./icon.svg?v=5" />
-  <link id="dynamic-icon-192" rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=5" />
-  <link id="dynamic-icon-512" rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=5" />
-  <link id="dynamic-apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=5" />
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./icon-180.png?v=5" />
-
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
   <script>
     tailwind.config = {
       theme: {
@@ -40,1768 +27,1176 @@
               700: '#296e1c',
               800: '#24581b',
               900: '#1f4919',
-            },
-            bark: {
-              50: '#faf7f2',
-              100: '#f2ece1',
-              800: '#4a3f31',
-              900: '#362e24',
+              950: '#102b0d',
             }
           }
         }
       }
     };
   </script>
-
   <style>
     body {
       font-family: 'Prompt', 'Inter', sans-serif;
-      background-color: #f6f8f4;
-      color: #1f2937;
+      background-color: #f8faf8;
+      color: #1e293b;
+      overflow-x: hidden;
     }
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+    .panel-fade {
+      animation: panelFade 0.2s ease-out;
     }
-    ::-webkit-scrollbar-track {
-      background: #eef2ea;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #b7cca8;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #8fb07a;
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-durian-200 selection:text-durian-900">
+<body class="min-h-screen flex flex-col">
 
-  <!-- ส่วนหัว (เลื่อนไปตามหน้าปกติ ไม่ค้างทับเนื้อหา) -->
-  <header class="bg-gradient-to-r from-durian-800 via-durian-700 to-emerald-800 text-white shadow-md relative z-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div class="flex items-start sm:items-center gap-3">
-          <div class="bg-durian-950/80 border border-amber-300/40 rounded-2xl p-1.5 shadow-inner shrink-0 w-12 h-12 flex items-center justify-center select-none" aria-hidden="true">
+  <!-- ส่วนหัวของแอป คู่มือทุเรียน -->
+  <header class="bg-white border-b border-slate-200/90 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-durian-900 p-1.5 flex items-center justify-center shrink-0 shadow-xs" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-full h-full">
               <defs>
-                <linearGradient id="durianLeafHeaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="durianLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#67c651" />
                   <stop offset="100%" stop-color="#296e1c" />
                 </linearGradient>
               </defs>
-              <path d="M11 47 C13 22, 34 10, 54 11 C52 31, 39 51, 15 52 Z" fill="url(#durianLeafHeaderGrad)" stroke="#e4f6df" stroke-width="2" />
+              <path d="M11 47 C13 22, 34 10, 54 11 C52 31, 39 51, 15 52 Z" fill="url(#durianLeafGrad)" stroke="#e4f6df" stroke-width="2" />
               <path d="M13 49 Q33 32 52 13" fill="none" stroke="#e4f6df" stroke-width="2.2" stroke-linecap="round" />
-              <path d="M25 39 L21 28 M33 32 L30 20 M41 25 L40 15 M27 38 L39 41 M35 31 L46 33" fill="none" stroke="#c7ecbe" stroke-width="1.6" stroke-linecap="round" />
-              <path d="M32 33 L26 24 M37 35 L45 28 M36 39 L44 44 M31 39 L23 45" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round" />
               <ellipse cx="34" cy="36" rx="6.8" ry="4.6" transform="rotate(-25 34 36)" fill="#f59e0b" stroke="#451a03" stroke-width="1.5" />
               <circle cx="39.5" cy="33" r="3.3" fill="#78350f" stroke="#451a03" stroke-width="1.3" />
               <path d="M41.5 30.8 L47 25.5 M42.5 33 L49 32" fill="none" stroke="#fef3c7" stroke-width="1.5" stroke-linecap="round" />
             </svg>
           </div>
           <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-xl sm:text-2xl font-bold tracking-tight">คู่มือทุเรียน</h1>
-              <span class="text-xs bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full font-medium">
-                GitHub Pages Ready • LocalStorage
-              </span>
+            <div class="flex items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-bold text-slate-900">คู่มือทุเรียน</h1>
+              <span class="text-[11px] font-semibold bg-durian-100 text-durian-900 px-2.5 py-0.5 rounded-full">ฉบับชาวสวน</span>
             </div>
-            <p class="text-xs sm:text-sm text-durian-100 mt-0.5">
-              คู่มือเลือกสูตรพ่นตามระยะใบ เพลี้ย และโรคพืช พร้อมสูตรบำรุงรายระยะใบ คลังตัวยา ลำดับผสมยา และสมุดบันทึกการพ่นจริง
-            </p>
+            <p class="text-xs sm:text-sm text-slate-500">เลือกสูตรพ่น ดูรูปแมลง บำรุงใบ คลังยา 2 ตัวบวก และสมุดบันทึกในสวน</p>
           </div>
         </div>
 
-        <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-          <a href="#lookup-section" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition font-medium">🔍 เลือกสูตรพ่น</a>
-          <a href="#nutrition-section" class="px-3 py-1.5 rounded-xl bg-emerald-400/25 hover:bg-emerald-400/35 border border-emerald-300/30 transition font-medium">🌱 สูตรบำรุงรายระยะใบ</a>
-          <a href="#encyclopedia-section" class="px-3 py-1.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/30 transition font-medium">🧪 คลังตัวยาและจุดเด่น</a>
-          <a href="#mixing-section" class="px-3 py-1.5 rounded-xl bg-teal-400/25 hover:bg-teal-400/35 border border-teal-300/30 transition font-medium">⚗️ ลำดับผสมยา</a>
-          <a href="#schedule-section" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition font-medium">📅 รอบพ่นตามระยะใบ</a>
-          <a href="#log-section" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-durian-950 transition font-semibold shadow-sm">✍️ บันทึกการพ่นจริง</a>
-        </nav>
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <button type="button" onclick="setActiveTab('lookup')" class="text-xs font-semibold px-3 py-2 rounded-xl bg-durian-50 hover:bg-durian-100 text-durian-900 border border-durian-200 transition">
+            🔍 เลือกสูตรพ่น
+          </button>
+          <button type="button" onclick="setActiveTab('logs')" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-durian-700 hover:bg-durian-800 text-white transition">
+            ✍️ จดบันทึกพ่น
+          </button>
+        </div>
+      </div>
+
+      <!-- แถบเมนูนำทางหลัก -->
+      <div class="mt-3.5 flex items-center gap-1.5 overflow-x-auto pb-1" role="tablist">
+        <button type="button" id="tab-btn-lookup" onclick="setActiveTab('lookup')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-durian-700 text-white transition">
+          🎯 เลือกสูตรพ่นยา
+        </button>
+        <button type="button" id="tab-btn-pests" onclick="setActiveTab('pests')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+          🐛 รูปแมลงศัตรูพืช
+        </button>
+        <button type="button" id="tab-btn-nutrition" onclick="setActiveTab('nutrition')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+          🌱 บำรุงรายระยะใบ
+        </button>
+        <button type="button" id="tab-btn-encyclopedia" onclick="setActiveTab('encyclopedia')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+          🧪 คลังยา &amp; 2 ตัวบวก
+        </button>
+        <button type="button" id="tab-btn-mixing" onclick="setActiveTab('mixing')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+          ⚗️ ผสมยา &amp; รอบพ่น
+        </button>
+        <button type="button" id="tab-btn-logs" onclick="setActiveTab('logs')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+          ✍️ สมุดบันทึก
+        </button>
       </div>
     </div>
   </header>
 
   <!-- กล่องแจ้งเตือนสถานะ -->
-  <div id="toast-banner" class="fixed bottom-4 right-4 z-50 max-w-sm w-full pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
-    <div id="toast-inner" class="pointer-events-auto rounded-2xl shadow-lg border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 bg-gray-900 text-white border-gray-700">
-      <span id="toast-message">พร้อมใช้งาน</span>
-      <button type="button" onclick="hideToast()" class="text-xs opacity-75 hover:opacity-100">ปิด</button>
+  <div id="status-toast" class="fixed bottom-4 right-4 z-50 max-w-sm w-full pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div id="status-toast-box" class="pointer-events-auto rounded-2xl shadow-lg px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 bg-slate-900 text-white">
+      <span id="status-toast-text">พร้อมใช้งาน</span>
+      <button type="button" onclick="hideStatusToast()" class="text-xs opacity-75 hover:opacity-100">ปิด</button>
     </div>
   </div>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+  <!-- พื้นที่เนื้อหาหลัก -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- ส่วนที่ 1: ตัวเลือกหลายตัวเลือก + การ์ดคำแนะนำ -->
-    <section id="lookup-section" class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+    <!-- แท็บ 1: เลือกสูตรพ่นยา -->
+    <section id="tab-lookup" class="panel-fade space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h2 class="text-lg sm:text-xl font-bold text-durian-900 flex items-center gap-2">
-            <span>🎯</span> เลือกระยะใบ เพลี้ย และโรคพืชที่พบ (เลือกได้หลายตัวเลือก)
-          </h2>
-          <p class="text-xs sm:text-sm text-gray-600">
-            ติ๊กเลือกได้หลายระยะใบ หลายเพลี้ย/แมลง และหลายโรคพืชพร้อมกัน หากเลือกเพลี้ยตั้งแต่ 2 ตัวขึ้นไป ระบบจะเน้นหายาที่คุมได้พร้อมกันในตัวเดียวและสูตร 2 ตัวบวกให้ด้วย
-          </p>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">ระบุระยะใบ เพลี้ย/แมลง และโรคพืช</h2>
+          <p class="text-xs sm:text-sm text-slate-500">เลือกเพลี้ยได้หลายตัวพร้อมกัน ระบบจะหาตัวที่คุมได้ในขวดเดียวและสูตร 2 ตัวบวกให้</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="clearAllLookupSelections()" class="text-xs font-semibold text-gray-700 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-300 px-3 py-1.5 rounded-xl transition">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="clearLookup()" class="text-xs font-medium px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition">
             ล้างตัวเลือก
           </button>
-          <button type="button" id="btn-reset-demo" class="text-xs font-semibold text-durian-800 hover:text-durian-950 bg-durian-100 hover:bg-durian-200 border border-durian-300 px-3 py-1.5 rounded-xl transition">
-            ↺ รีเซ็ตเป็น "ใบอ่อน + เพลี้ยไฟ"
+          <button type="button" onclick="applyDemoPreset()" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-durian-50 hover:bg-durian-100 text-durian-900 border border-durian-200 transition">
+            ↺ ตัวอย่างเริ่มต้น
           </button>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl shadow-sm border border-durian-200/80 p-4 sm:p-6">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-2xs p-4 sm:p-6 space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <!-- 1. ระยะใบ -->
-          <div class="rounded-xl border border-durian-200/80 bg-durian-50/35 p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="block text-sm font-bold text-gray-900">
-                1. ระยะใบ <span class="text-red-600">*</span> <span class="text-xs font-medium text-durian-700">(เลือกได้หลายอัน)</span>
-              </span>
-              <span id="selected-leaf-count" class="text-[11px] font-bold bg-durian-100 text-durian-900 px-2 py-0.5 rounded-full">1 ระยะ</span>
+          <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-bold text-slate-800">1. ระยะใบ</span>
+              <span id="badge-leaf-count" class="text-[11px] font-semibold bg-durian-100 text-durian-900 px-2 py-0.5 rounded-full">1 ระยะ</span>
             </div>
-            <div id="multi-leaf-stage" class="space-y-1.5" role="group" aria-label="เลือกระยะใบได้หลายตัวเลือก">
-              <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-gray-200 bg-white hover:border-durian-400 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="leaf-stage-option" value="bud_break" class="w-4 h-4 rounded accent-durian-700 cursor-pointer" />
+            <div class="space-y-1.5">
+              <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="leaf_stage" value="bud_break" class="w-4 h-4 accent-durian-700" />
                 <span>🌿 แตกยอดอ่อน / ใบหางปลา</span>
               </label>
-              <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-durian-500 bg-durian-50 hover:border-durian-600 cursor-pointer transition text-xs sm:text-sm font-semibold text-durian-950">
-                <input type="checkbox" name="leaf-stage-option" value="young" checked class="w-4 h-4 rounded accent-durian-700 cursor-pointer" />
+              <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-durian-500 bg-durian-50 cursor-pointer text-xs sm:text-sm font-semibold text-durian-950">
+                <input type="checkbox" name="leaf_stage" value="young" checked class="w-4 h-4 accent-durian-700" />
                 <span>🌱 ใบอ่อน</span>
               </label>
-              <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-gray-200 bg-white hover:border-durian-400 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="leaf-stage-option" value="maturing" class="w-4 h-4 rounded accent-durian-700 cursor-pointer" />
+              <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="leaf_stage" value="maturing" class="w-4 h-4 accent-durian-700" />
                 <span>🍃 ใบเพสลาด</span>
               </label>
-              <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-gray-200 bg-white hover:border-durian-400 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="leaf-stage-option" value="mature_flower_prep" class="w-4 h-4 rounded accent-durian-700 cursor-pointer" />
-                <span>🌳 ใบแก่พร้อมสร้างตาดอก / สะสมอาหาร</span>
+              <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="leaf_stage" value="mature_prep" class="w-4 h-4 accent-durian-700" />
+                <span>🌳 ใบแก่ / สะสมอาหาร</span>
               </label>
             </div>
-            <p id="leaf-stage-hint" class="text-xs text-gray-600 leading-relaxed pt-0.5"></p>
           </div>
 
-          <!-- 2. เพลี้ย / แมลง -->
-          <div class="rounded-xl border border-amber-200/90 bg-amber-50/30 p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="block text-sm font-bold text-gray-900">
-                2. เจอเพลี้ย / แมลง <span class="text-xs font-medium text-amber-800">(เลือกได้หลายอัน)</span>
-              </span>
-              <span id="selected-pest-count" class="text-[11px] font-bold bg-amber-100 text-amber-950 px-2 py-0.5 rounded-full">1 ชนิด</span>
+          <!-- 2. เพลี้ย / แมลง / ไร -->
+          <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-bold text-slate-800">2. เพลี้ย / แมลงที่พบ</span>
+              <span id="badge-pest-count" class="text-[11px] font-semibold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">1 ชนิด</span>
             </div>
-            <div id="multi-pest" class="space-y-1.5 max-h-60 overflow-y-auto pr-1" role="group" aria-label="เลือกเพลี้ยหรือแมลงศัตรูพืชได้หลายตัวเลือก">
-              <div class="text-[11px] font-bold text-amber-900 px-1 pt-0.5">กลุ่มเพลี้ยดูดน้ำเลี้ยง</div>
-              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-amber-400 bg-amber-50 hover:border-amber-500 cursor-pointer transition text-xs sm:text-sm font-semibold text-amber-950">
-                <input type="checkbox" name="pest-option" value="thrips" checked class="w-4 h-4 rounded accent-amber-700 cursor-pointer" />
+            <div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-amber-400 bg-amber-50 cursor-pointer text-xs sm:text-sm font-semibold text-amber-950">
+                <input type="checkbox" name="pest_type" value="thrips" checked class="w-4 h-4 accent-amber-700" />
                 <span>เพลี้ยไฟ</span>
               </label>
-              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-gray-200 bg-white hover:border-amber-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="pest-option" value="psyllid" class="w-4 h-4 rounded accent-amber-700 cursor-pointer" />
-                <span>เพลี้ยไก่แจ้ทุเรียน</span>
+              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="pest_type" value="psyllid" class="w-4 h-4 accent-amber-700" />
+                <span>เพลี้ยไก่แจ้</span>
               </label>
-              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-gray-200 bg-white hover:border-amber-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="pest-option" value="mealybug" class="w-4 h-4 rounded accent-amber-700 cursor-pointer" />
-                <span>เพลี้ยแป้ง</span>
-              </label>
-              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-gray-200 bg-white hover:border-amber-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="pest-option" value="scale" class="w-4 h-4 rounded accent-amber-700 cursor-pointer" />
+              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="pest_type" value="scale" class="w-4 h-4 accent-amber-700" />
                 <span>เพลี้ยหอย</span>
               </label>
-              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-gray-200 bg-white hover:border-amber-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="pest-option" value="aphid" class="w-4 h-4 rounded accent-amber-700 cursor-pointer" />
+              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="pest_type" value="aphid" class="w-4 h-4 accent-amber-700" />
                 <span>เพลี้ยอ่อน</span>
               </label>
-              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-gray-200 bg-white hover:border-amber-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="pest-option" value="leafhopper" class="w-4 h-4 rounded accent-amber-700 cursor-pointer" />
+              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="pest_type" value="leafhopper" class="w-4 h-4 accent-amber-700" />
                 <span>เพลี้ยจักจั่น</span>
               </label>
-
-              <div class="text-[11px] font-bold text-amber-900 px-1 pt-1.5">กลุ่มไร หนอน ด้วง และแมลงอื่นๆ</div>
-              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-gray-200 bg-white hover:border-amber-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="pest-option" value="spider_mite" class="w-4 h-4 rounded accent-amber-700 cursor-pointer" />
-                <span>ไรแดง / ไรแมงมุม</span>
+              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="pest_type" value="mealybug" class="w-4 h-4 accent-amber-700" />
+                <span>เพลี้ยแป้ง</span>
               </label>
-              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-gray-200 bg-white hover:border-amber-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="pest-option" value="caterpillar" class="w-4 h-4 rounded accent-amber-700 cursor-pointer" />
-                <span>หนอนกินใบ / หนอนเจาะยอด / หนอนกัดกินผล</span>
+              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="pest_type" value="spider_mite" class="w-4 h-4 accent-amber-700" />
+                <span>ไรแดง</span>
               </label>
-              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-gray-200 bg-white hover:border-amber-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="pest-option" value="beetle_borer" class="w-4 h-4 rounded accent-amber-700 cursor-pointer" />
-                <span>ด้วงปีกแข็ง / ด้วงหนวดยาว / ด้วงเจาะลำต้น</span>
+              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="pest_type" value="caterpillar" class="w-4 h-4 accent-amber-700" />
+                <span>หนอนกินใบ / เจาะยอด</span>
               </label>
-              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-gray-200 bg-white hover:border-amber-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="pest-option" value="true_bug" class="w-4 h-4 rounded accent-amber-700 cursor-pointer" />
-                <span>มวน / แมลงดูดน้ำเลี้ยงอื่นๆ</span>
+              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="pest_type" value="fruit_borer" class="w-4 h-4 accent-amber-700" />
+                <span>หนอนเจาะผลทุเรียน</span>
+              </label>
+              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="pest_type" value="seed_borer" class="w-4 h-4 accent-amber-700" />
+                <span>หนอนเจาะเมล็ดทุเรียน</span>
+              </label>
+              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="pest_type" value="longhorn_beetle" class="w-4 h-4 accent-amber-700" />
+                <span>ด้วงหนวดยาวเจาะลำต้น</span>
+              </label>
+              <label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="pest_type" value="bark_beetle" class="w-4 h-4 accent-amber-700" />
+                <span>มอด</span>
               </label>
             </div>
-            <p class="text-xs text-gray-600">ติ๊กเลือกได้หลายชนิดพร้อมกัน (ไม่ติ๊ก = ไม่พบเพลี้ย/แมลง)</p>
           </div>
 
           <!-- 3. โรคพืช -->
-          <div class="rounded-xl border border-sky-200/90 bg-sky-50/30 p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="block text-sm font-bold text-gray-900">
-                3. เจอโรคพืช <span class="text-xs font-medium text-sky-800">(เลือกได้หลายอัน)</span>
-              </span>
-              <span id="selected-disease-count" class="text-[11px] font-bold bg-sky-100 text-sky-950 px-2 py-0.5 rounded-full">0 โรค</span>
+          <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-bold text-slate-800">3. โรคพืชที่พบ</span>
+              <span id="badge-disease-count" class="text-[11px] font-semibold bg-sky-100 text-sky-900 px-2 py-0.5 rounded-full">0 โรค</span>
             </div>
-            <div id="multi-disease" class="space-y-1.5" role="group" aria-label="เลือกโรคพืชได้หลายตัวเลือก">
-              <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-gray-200 bg-white hover:border-sky-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="disease-option" value="rhizoctonia" class="w-4 h-4 rounded accent-sky-700 cursor-pointer" />
-                <span>โรคใบติด / ใบแห้ง / แอนแทรคโนส</span>
-              </label>
-              <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-gray-200 bg-white hover:border-sky-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="disease-option" value="phytophthora" class="w-4 h-4 rounded accent-sky-700 cursor-pointer" />
-                <span>โรครากเน่าโคนเน่า</span>
-              </label>
-              <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-gray-200 bg-white hover:border-sky-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800">
-                <input type="checkbox" name="disease-option" value="fruit_rot_blight" class="w-4 h-4 rounded accent-sky-700 cursor-pointer" />
-                <span>โรคผลเน่า / ใบไหม้ / กิ่งแห้ง</span>
+            <div class="space-y-1.5">
+              <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
+                <input type="checkbox" name="disease_type" value="leaf_spot" class="w-4 h-4 accent-sky-700" />
+                <span>🦠 โรคใบติด / แอนแทรคโนส</span>
               </label>
             </div>
-            <p class="text-xs text-gray-600">ติ๊กเลือกได้หลายโรคพร้อมกัน (ไม่ติ๊ก = ไม่พบโรคพืช)</p>
           </div>
         </div>
 
-        <div class="mt-4 pt-4 border-t border-gray-100 flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold text-gray-500 mr-1">สถานการณ์ยอดนิยม:</span>
-          <button type="button" onclick="applyPreset(['young'], ['thrips'], [])" class="text-xs px-3 py-1.5 rounded-full bg-durian-50 hover:bg-durian-100 text-durian-800 border border-durian-200 font-medium transition">ใบอ่อน + เพลี้ยไฟ</button>
-          <button type="button" onclick="applyPreset(['bud_break', 'young'], ['thrips', 'psyllid'], [])" class="text-xs px-3 py-1.5 rounded-full bg-durian-50 hover:bg-durian-100 text-durian-800 border border-durian-200 font-medium transition">แตกยอด+ใบอ่อน + เพลี้ยไฟ+เพลี้ยไก่แจ้</button>
-          <button type="button" onclick="applyPreset(['young'], ['spider_mite'], [])" class="text-xs px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-medium transition">ใบอ่อน + ไรแดง/ไรแมงมุม</button>
-          <button type="button" onclick="applyPreset(['maturing'], [], ['rhizoctonia'])" class="text-xs px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-medium transition">ใบเพสลาด + โรคใบติด</button>
-          <button type="button" onclick="applyPreset(['mature_flower_prep'], ['mealybug'], ['phytophthora', 'fruit_rot_blight'])" class="text-xs px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-medium transition">ใบแก่สะสมอาหาร + เพลี้ยแป้ง + หลายโรค</button>
-          <button type="button" onclick="applyPreset(['young'], ['caterpillar', 'thrips'], ['rhizoctonia'])" class="text-xs px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-medium transition">ใบอ่อน + หนอน+เพลี้ยไฟ + ใบติด/แอนแทรคโนส</button>
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
+          <span class="text-xs text-slate-400 mr-1">ทางลัด:</span>
+          <button type="button" onclick="setQuickSelection(['young'], ['thrips', 'psyllid'], [])" class="text-xs px-3 py-1.5 rounded-full bg-slate-100 hover:bg-durian-100 text-slate-700 font-medium transition">ใบอ่อน + เพลี้ยไฟ + ไก่แจ้</button>
+          <button type="button" onclick="setQuickSelection(['young'], ['thrips', 'leafhopper', 'aphid'], [])" class="text-xs px-3 py-1.5 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-700 font-medium transition">คุมเพลี้ย 3 ตัวพร้อมกัน</button>
+          <button type="button" onclick="setQuickSelection(['maturing'], [], ['leaf_spot'])" class="text-xs px-3 py-1.5 rounded-full bg-slate-100 hover:bg-sky-100 text-slate-700 font-medium transition">ใบเพสลาด + โรคใบติด</button>
         </div>
       </div>
 
-      <div id="recommendation-card" class="bg-white rounded-2xl shadow-md border-2 border-durian-300 overflow-hidden"></div>
+      <!-- การ์ดผลลัพธ์คำแนะนำ -->
+      <div id="recommendation-output" class="bg-white rounded-3xl border border-durian-200 shadow-2xs overflow-hidden"></div>
     </section>
 
-    <!-- ส่วนที่ 2: สูตรบำรุงรายระยะใบ -->
-    <section id="nutrition-section" class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+    <!-- แท็บ 2: รูปแมลงศัตรูพืช (1-6 ตามลำดับที่ระบุ) -->
+    <section id="tab-pests" class="panel-fade hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h2 class="text-lg sm:text-xl font-bold text-durian-900 flex items-center gap-2">
-            <span>🌱</span> สูตรบำรุงและสารเสริมทางใบในแต่ละระยะใบ
-          </h2>
-          <p class="text-xs sm:text-sm text-gray-600">
-            แนวทางธาตุอาหาร ปุ๋ยทางใบ กรดอะมิโน สาหร่าย และสารเสริมที่เหมาะกับแต่ละระยะใบของทุเรียน พร้อมข้อควรระวังในการพ่น
-          </p>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">รูปแมลงและไรศัตรูพืช (เทียบลักษณะตัวจริงในสวน)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">ลำดับตามที่ระบุ: 1. เพลี้ยไฟ 2. เพลี้ยไก่แจ้ 3. เพลี้ยหอย 4. เพลี้ยอ่อน 5. เพลี้ยจักจั่น 6. ไรแดง</p>
         </div>
-        <span id="nutrition-active-badge" class="self-start sm:self-auto text-xs font-bold bg-emerald-100 text-emerald-950 border border-emerald-200 px-3 py-1.5 rounded-full">
-          กำลังดู: ใบอ่อน
-        </span>
-      </div>
-
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" role="tablist" aria-label="เลือกระยะใบเพื่อดูสูตรบำรุง">
-        <button type="button" id="nutri-tab-bud_break" onclick="selectNutritionStage('bud_break')" class="nutri-tab-btn text-left rounded-2xl border p-3 transition bg-white hover:border-durian-400 border-gray-200">
-          <div class="text-xs sm:text-sm font-bold text-gray-900">🌿 แตกยอด / หางปลา</div>
-          <div class="text-[11px] text-gray-500 mt-0.5">กระตุ้นยอด • ทุก 5–7 วัน</div>
-        </button>
-        <button type="button" id="nutri-tab-young" onclick="selectNutritionStage('young')" class="nutri-tab-btn text-left rounded-2xl border p-3 transition bg-emerald-50 border-emerald-500 shadow-2xs">
-          <div class="text-xs sm:text-sm font-bold text-emerald-950">🌱 ใบอ่อน</div>
-          <div class="text-[11px] text-emerald-800 mt-0.5">ขยายใบ • ทุก 7–10 วัน</div>
-        </button>
-        <button type="button" id="nutri-tab-maturing" onclick="selectNutritionStage('maturing')" class="nutri-tab-btn text-left rounded-2xl border p-3 transition bg-white hover:border-durian-400 border-gray-200">
-          <div class="text-xs sm:text-sm font-bold text-gray-900">🍃 ใบเพสลาด</div>
-          <div class="text-[11px] text-gray-500 mt-0.5">สร้างความแข็งแรง • ทุก 10–14 วัน</div>
-        </button>
-        <button type="button" id="nutri-tab-mature_flower_prep" onclick="selectNutritionStage('mature_flower_prep')" class="nutri-tab-btn text-left rounded-2xl border p-3 transition bg-white hover:border-durian-400 border-gray-200">
-          <div class="text-xs sm:text-sm font-bold text-gray-900">🌳 ใบแก่ / สะสมอาหาร</div>
-          <div class="text-[11px] text-gray-500 mt-0.5">สะสมอาหาร • ทุก 14–21 วัน</div>
-        </button>
-      </div>
-
-      <div id="nutrition-detail-card" class="bg-white rounded-2xl border border-emerald-200 shadow-sm p-4 sm:p-6"></div>
-    </section>
-
-    <!-- ส่วนที่ 3: คลังตัวยาและจุดเด่น -->
-    <section id="encyclopedia-section" class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-durian-900 flex items-center gap-2">
-            <span>🧪</span> คลังตัวยากำจัดแมลงและยาเชื้อราพร้อมจุดเด่น
-          </h2>
-          <p class="text-xs sm:text-sm text-gray-600">
-            รวบรวมกลุ่มสาร ชื่อสามัญ และสูตรผสม 2 ตัวบวก ที่ใช้ในทุเรียน พร้อมรหัสกลุ่ม IRAC / FRAC ลักษณะการออกฤทธิ์ และจุดเด่นของแต่ละตัว
-          </p>
-        </div>
-        <span id="encyclopedia-count-badge" class="self-start sm:self-auto text-xs font-bold bg-durian-100 text-durian-900 border border-durian-200 px-3 py-1.5 rounded-full">
-          0 รายการ
-        </span>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-durian-200/80 shadow-sm p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-          <div class="relative flex-1">
-            <input
-              type="text"
-              id="encyclopedia-search"
-              oninput="renderEncyclopedia()"
-              placeholder="ค้นหาชื่อสามัญ 2 ตัวบวก กลุ่ม IRAC/FRAC ศัตรูพืช หรือจุดเด่น เช่น สไปนีโทแรม, อะบาเมกติน, ฟอสโฟเนต, เพลี้ยไฟ, ใบติด..."
-              class="w-full rounded-xl border border-gray-300 bg-gray-50 focus:bg-white px-3.5 py-2.5 text-xs sm:text-sm focus:border-durian-600 focus:ring-2 focus:ring-durian-200 transition"
-            />
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="enc-cat-all" onclick="setEncyclopediaCategory('all')" class="enc-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-durian-700 text-white border-durian-800 transition">ทั้งหมด</button>
-            <button type="button" id="enc-cat-insecticide" onclick="setEncyclopediaCategory('insecticide')" class="enc-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-white hover:bg-durian-50 text-gray-800 border-gray-200 transition">🐛 ยากำจัดแมลง / ไร</button>
-            <button type="button" id="enc-cat-fungicide" onclick="setEncyclopediaCategory('fungicide')" class="enc-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-white hover:bg-durian-50 text-gray-800 border-gray-200 transition">🍄 ยาเชื้อรา / โรคพืช</button>
-            <button type="button" onclick="resetEncyclopediaFilters()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-gray-100 hover:bg-gray-200 text-gray-700 transition">ล้างตัวกรอง</button>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-gray-100">
-          <span class="text-xs font-semibold text-gray-500 mr-1">กรองตามเป้าหมาย:</span>
-          <button type="button" data-enc-target="all" onclick="setEncyclopediaTarget('all')" class="enc-target-btn text-xs px-3 py-1.5 rounded-full border font-bold bg-emerald-700 text-white border-emerald-800 transition">ทุกเป้าหมาย</button>
-          <button type="button" data-enc-target="sucking" onclick="setEncyclopediaTarget('sucking')" class="enc-target-btn text-xs px-3 py-1.5 rounded-full border font-medium bg-gray-50 hover:bg-durian-50 text-gray-700 border-gray-200 transition">เพลี้ยไฟ / เพลี้ยไก่แจ้ / เพลี้ยอ่อน / แมลงปากดูด</button>
-          <button type="button" data-enc-target="mealy_scale" onclick="setEncyclopediaTarget('mealy_scale')" class="enc-target-btn text-xs px-3 py-1.5 rounded-full border font-medium bg-gray-50 hover:bg-durian-50 text-gray-700 border-gray-200 transition">เพลี้ยแป้ง / เพลี้ยหอย</button>
-          <button type="button" data-enc-target="mite" onclick="setEncyclopediaTarget('mite')" class="enc-target-btn text-xs px-3 py-1.5 rounded-full border font-medium bg-gray-50 hover:bg-durian-50 text-gray-700 border-gray-200 transition">ไรแดง / ไรแมงมุม</button>
-          <button type="button" data-enc-target="worm_beetle" onclick="setEncyclopediaTarget('worm_beetle')" class="enc-target-btn text-xs px-3 py-1.5 rounded-full border font-medium bg-gray-50 hover:bg-durian-50 text-gray-700 border-gray-200 transition">หนอน / ด้วง / แมลงปากกัด</button>
-          <button type="button" data-enc-target="leaf_fruit_rot" onclick="setEncyclopediaTarget('leaf_fruit_rot')" class="enc-target-btn text-xs px-3 py-1.5 rounded-full border font-medium bg-gray-50 hover:bg-durian-50 text-gray-700 border-gray-200 transition">ใบติด / แอนแทรคโนส / ผลเน่า / ใบไหม้</button>
-          <button type="button" data-enc-target="phytophthora" onclick="setEncyclopediaTarget('phytophthora')" class="enc-target-btn text-xs px-3 py-1.5 rounded-full border font-medium bg-gray-50 hover:bg-durian-50 text-gray-700 border-gray-200 transition">รากเน่าโคนเน่า (ไฟทอปทอร่า)</button>
-          <button type="button" data-enc-target="bio_oil" onclick="setEncyclopediaTarget('bio_oil')" class="enc-target-btn text-xs px-3 py-1.5 rounded-full border font-medium bg-gray-50 hover:bg-durian-50 text-gray-700 border-gray-200 transition">ชีวภัณฑ์ / น้ำมัน / ทองแดง / กำมะถัน</button>
-          <button type="button" data-enc-target="dual_combo" onclick="setEncyclopediaTarget('dual_combo')" class="enc-target-btn text-xs px-3 py-1.5 rounded-full border font-medium bg-purple-50 hover:bg-purple-100 text-purple-900 border-purple-200 transition">ยาสูตรผสม 2 ตัวบวก (Dual Combo)</button>
-        </div>
-      </div>
-
-      <div id="encyclopedia-results" class="space-y-6"></div>
-    </section>
-
-    <!-- ส่วนที่ 4: ตารางลำดับการผสมยาพ่น -->
-    <section id="mixing-section" class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-durian-900 flex items-center gap-2">
-            <span>⚗️</span> ตารางลำดับการผสมยาพ่น (ลดการตกตะกอนและสารไม่เข้ากัน)
-          </h2>
-          <p class="text-xs sm:text-sm text-gray-600">
-            เติมน้ำลงถังก่อน (ประมาณ 1/2 – 2/3 ถัง) แล้วเทสารตามลำดับทีละชนิด ละลายหรือกระจายตัวให้เข้ากันก่อนเติมชนิดถัดไป แล้วเติมน้ำจนเต็ม
-          </p>
-        </div>
-        <span class="self-start sm:self-auto text-xs font-bold bg-teal-100 text-teal-950 border border-teal-200 px-3 py-1.5 rounded-full">
-          ลำดับ 1 → 6
-        </span>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-teal-200/90 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-durian-50 text-durian-950 border-b border-durian-200">
-                <th class="py-3 px-4 font-bold whitespace-nowrap">ลำดับ</th>
-                <th class="py-3 px-4 font-bold whitespace-nowrap">ประเภทสาร / สูตร</th>
-                <th class="py-3 px-4 font-bold">ตัวอย่างกลุ่มหรือชื่อสาร</th>
-                <th class="py-3 px-4 font-bold">วิธีผสมและเหตุผล</th>
-                <th class="py-3 px-4 font-bold">ข้อห้าม / ข้อควรระวัง</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100">
-              <tr class="hover:bg-teal-50/30">
-                <td class="py-3 px-4 font-bold whitespace-nowrap"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-teal-700 text-white text-xs">1</span></td>
-                <td class="py-3 px-4 font-bold text-gray-900 whitespace-nowrap">น้ำสะอาด + สารปรับสภาพน้ำ</td>
-                <td class="py-3 px-4 text-gray-700">น้ำสะอาด 1/2 – 2/3 ถัง + สารลดความกระด้าง/ปรับ pH น้ำ</td>
-                <td class="py-3 px-4 text-gray-700">เติมน้ำก่อนเสมอเพื่อให้สารที่ตามมามีพื้นที่เจือจางและกระจายตัวดี</td>
-                <td class="py-3 px-4 text-gray-700">ห้ามเทสารเข้มข้นลงถังเปล่าแล้วค่อยเติมน้ำทีหลัง</td>
-              </tr>
-              <tr class="hover:bg-teal-50/30">
-                <td class="py-3 px-4 font-bold whitespace-nowrap"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-teal-700 text-white text-xs">2</span></td>
-                <td class="py-3 px-4 font-bold text-gray-900 whitespace-nowrap">ผงละลายน้ำ / เม็ดละลายน้ำ (WP / WDG / SP)</td>
-                <td class="py-3 px-4 text-gray-700">แมนโคเซบ (M03), บูโพรเฟซิน (16), คอปเปอร์ชนิดผง, ปุ๋ยเกล็ด</td>
-                <td class="py-3 px-4 text-gray-700">ละลายในน้ำเล็กน้อยก่อนหรือโปรยช้าๆ ขณะกวน/วนน้ำให้เข้ากันดี</td>
-                <td class="py-3 px-4 text-gray-700">ห้ามเทรวดเดียวเป็นก้อน ระวังแคลเซียมเข้มข้นปนฟอสเฟต/ซัลเฟตเข้มข้น</td>
-              </tr>
-              <tr class="hover:bg-teal-50/30">
-                <td class="py-3 px-4 font-bold whitespace-nowrap"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-teal-700 text-white text-xs">3</span></td>
-                <td class="py-3 px-4 font-bold text-gray-900 whitespace-nowrap">สูตรแขวนลอยเข้มข้น (SC / FL)</td>
-                <td class="py-3 px-4 text-gray-700">อะซอกซีสโตรบิน (11), สไปนีโทแรม (5), อิมิดาโคลพริด SC, คลอร์แอนทรานิลิโพรล (28)</td>
-                <td class="py-3 px-4 text-gray-700">เขย่าขวดให้เนื้อสารเข้ากันดีก่อนเท แล้วคนหรือวนน้ำให้สม่ำเสมอ</td>
-                <td class="py-3 px-4 text-gray-700">หากผสมแล้วเกิดตะกอนข้น เม็ดทราย หรือแยกชั้น ให้หยุดใช้ทันที</td>
-              </tr>
-              <tr class="hover:bg-teal-50/30">
-                <td class="py-3 px-4 font-bold whitespace-nowrap"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-teal-700 text-white text-xs">4</span></td>
-                <td class="py-3 px-4 font-bold text-gray-900 whitespace-nowrap">สูตรน้ำ / อิมัลชัน / สารละลาย (SL / EC / EW)</td>
-                <td class="py-3 px-4 text-gray-700">อะบาเมกติน (6), อีมาเมกติน เบนโซเอต (6), ปุ๋ยน้ำ/กรดอะมิโน/สาหร่าย</td>
-                <td class="py-3 px-4 text-gray-700">เติมหลังชนิดผงและ SC เพื่อลดโอกาสที่ตัวทำละลายรบกวนการละลายของผง</td>
-                <td class="py-3 px-4 text-gray-700">ในระยะใบอ่อน/หางปลาควรลดความซับซ้อนของสูตรและตรวจฉลากเรื่องการไหม้ใบ</td>
-              </tr>
-              <tr class="hover:bg-teal-50/30">
-                <td class="py-3 px-4 font-bold whitespace-nowrap"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-teal-700 text-white text-xs">5</span></td>
-                <td class="py-3 px-4 font-bold text-gray-900 whitespace-nowrap">สารจับใบ / สารกระจายเปียก</td>
-                <td class="py-3 px-4 text-gray-700">สารจับใบตามสัดส่วนบนฉลาก</td>
-                <td class="py-3 px-4 text-gray-700">ใส่ลำดับท้ายๆ ก่อนเติมน้ำเต็มถัง เพื่อลดการเกิดฟองล้นถัง</td>
-                <td class="py-3 px-4 text-gray-700">ไม่ควรใส่เกินฉลากเพราะอาจเกิดฟองมากและชะล้างสารออกจากใบอ่อน</td>
-              </tr>
-              <tr class="hover:bg-teal-50/30">
-                <td class="py-3 px-4 font-bold whitespace-nowrap"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-teal-700 text-white text-xs">6</span></td>
-                <td class="py-3 px-4 font-bold text-gray-900 whitespace-nowrap">เติมน้ำจนเต็มถัง + พ่นให้หมด</td>
-                <td class="py-3 px-4 text-gray-700">น้ำสะอาดจนได้ปริมาตรตามต้องการ</td>
-                <td class="py-3 px-4 text-gray-700">เติมน้ำจนครบและกวนสม่ำเสมอตลอดเวลาที่พ่น</td>
-                <td class="py-3 px-4 text-gray-700">ไม่ควรผสมทิ้งค้างคืนเพราะสารอาจเสื่อมหรือตกตะกอนอุดตันหัวพ่น</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="p-4 bg-rose-50/80 border-t border-rose-200 text-xs sm:text-sm text-rose-950">
-          <strong>🚫 ข้อควรระวังพิเศษ:</strong> ห้ามผสมสารกลุ่มทองแดง กำมะถัน และน้ำมันปิโตรเลียมปนกันมั่วหรือใช้ใกล้กันโดยไม่อ่านฉลาก และไม่ควรผสมสารเคมีฆ่าเชื้อรากับชีวภัณฑ์มีชีวิต (ไตรโคเดอร์มา / บาซิลลัส) ในถังเดียวกัน
-        </div>
-      </div>
-    </section>
-
-    <!-- ส่วนที่ 5: รอบพ่นตามระยะใบ -->
-    <section id="schedule-section" class="space-y-4">
-      <div>
-        <h2 class="text-lg sm:text-xl font-bold text-durian-900 flex items-center gap-2">
-          <span>📅</span> ตารางรอบพ่นและแนวทางดูแลตามระยะใบ
-        </h2>
-        <p class="text-xs sm:text-sm text-gray-600">
-          เปรียบเทียบความถี่ในการพ่น แนวทางบำรุง และข้อควรระวังของทุกระยะใบ
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl border border-lime-200 p-4 shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs sm:text-sm font-bold text-lime-900 bg-lime-100 px-2.5 py-1 rounded-full">🌿 แตกยอด / หางปลา</span>
-            <span class="text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">ทุก 5 – 7 วัน</span>
-          </div>
-          <p class="text-xs text-gray-700 leading-relaxed">ยอดเพิ่งแตกและกางหางปลา ไวต่อเพลี้ยและหนอนมาก เน้นพ่นให้ทั่วปลายยอดและระวังใบไหม้</p>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-durian-200 p-4 shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs sm:text-sm font-bold text-durian-800 bg-durian-100 px-2.5 py-1 rounded-full">🌱 ใบอ่อน</span>
-            <span class="text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">ทุก 7 – 10 วัน</span>
-          </div>
-          <p class="text-xs text-gray-700 leading-relaxed">ใบกำลังขยายขนาด ไวต่อเพลี้ยไฟ เพลี้ยไก่แจ้ ไรแดง และหนอน เน้นขยายแผ่นใบและสลับกลุ่มสาร</p>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs sm:text-sm font-bold text-emerald-900 bg-emerald-100 px-2.5 py-1 rounded-full">🍃 ใบเพสลาด</span>
-            <span class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">ทุก 10 – 14 วัน</span>
-          </div>
-          <p class="text-xs text-gray-700 leading-relaxed">ใบเริ่มเงาและหนาขึ้น เหมาะคุมแมลงตกค้าง เฝ้าระวังโรคใบติด/แอนแทรคโนส และเสริมธาตุอาหาร</p>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs sm:text-sm font-bold text-stone-800 bg-stone-200 px-2.5 py-1 rounded-full">🌳 ใบแก่ / สะสมอาหาร</span>
-            <span class="text-[11px] font-bold text-stone-700 bg-stone-100 border border-stone-300 px-2 py-0.5 rounded-full">ทุก 14 – 21 วัน</span>
-          </div>
-          <p class="text-xs text-gray-700 leading-relaxed">ใบเขียวเข้มพร้อมสะสมอาหารและเตรียมสร้างตาดอก เฝ้าระวังเพลี้ยแป้ง เพลี้ยหอย โรคผลเน่า และรากเน่าโคนเน่า</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ส่วนที่ 6: บันทึกการพ่นจริง -->
-    <section id="log-section" class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-durian-900 flex items-center gap-2">
-            <span>✍️</span> บันทึกการพ่นจริงและคำนวณรอบถัดไปอัตโนมัติ
-          </h2>
-          <p class="text-xs sm:text-sm text-gray-600">
-            เก็บข้อมูลใน <code class="text-xs bg-gray-100 px-1.5 py-0.5 rounded">localStorage</code> พร้อมส่งออก/นำเข้าไฟล์ JSON สำรองได้
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="exportLogsJSON()" class="text-xs sm:text-sm px-3 py-1.5 rounded-xl bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 font-medium shadow-sm transition">⬇️ ส่งออก JSON</button>
-          <label class="cursor-pointer text-xs sm:text-sm px-3 py-1.5 rounded-xl bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 font-medium shadow-sm transition">
-            ⬆️ นำเข้า JSON
-            <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" onchange="importLogsJSON(event)" />
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <button type="button" onclick="resetPestPhotos()" class="text-xs font-medium px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 transition">
+            ใช้รูปตั้งต้น
+          </button>
+          <label class="cursor-pointer text-xs font-bold px-3.5 py-2 rounded-xl bg-durian-50 hover:bg-durian-100 text-durian-950 border border-durian-200 transition">
+            📷 เปลี่ยนรูปจากเครื่อง (1–6)
+            <input type="file" id="pest-photo-picker" accept="image/*" multiple class="hidden" onchange="handlePestPhotoFiles(this.files)" />
           </label>
-          <button type="button" onclick="clearAllLogs()" class="text-xs sm:text-sm px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-medium transition">🗑️ ล้างประวัติ</button>
         </div>
       </div>
+      <div id="pest-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <form id="spray-log-form" class="lg:col-span-5 bg-white rounded-2xl border border-durian-200 shadow-sm p-4 sm:p-5 space-y-4">
-          <h3 class="text-base font-bold text-durian-900 border-b border-gray-100 pb-2.5">เพิ่มบันทึกการพ่นรอบใหม่</h3>
+    <!-- แท็บ 3: บำรุงรายระยะใบ -->
+    <section id="tab-nutrition" class="panel-fade hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">แนวทางบำรุงใบและสารเสริมรายระยะใบ</h2>
+          <p class="text-xs sm:text-sm text-slate-500">เลือกดูธาตุอาหารหลัก-รอง-จุลธาตุ สารชีวภาพ และรอบพ่นที่เหมาะสม</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-nutri-stage="bud_break" onclick="renderNutrition('bud_break')" class="nutri-btn text-xs px-3.5 py-1.5 rounded-xl font-bold bg-durian-700 text-white shadow-xs transition">แตกยอด/หางปลา</button>
+          <button type="button" data-nutri-stage="young" onclick="renderNutrition('young')" class="nutri-btn text-xs px-3.5 py-1.5 rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-durian-50 hover:border-durian-200 transition">ใบอ่อน</button>
+          <button type="button" data-nutri-stage="maturing" onclick="renderNutrition('maturing')" class="nutri-btn text-xs px-3.5 py-1.5 rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-durian-50 hover:border-durian-200 transition">ใบเพสลาด</button>
+          <button type="button" data-nutri-stage="mature_prep" onclick="renderNutrition('mature_prep')" class="nutri-btn text-xs px-3.5 py-1.5 rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-durian-50 hover:border-durian-200 transition">ใบแก่</button>
+        </div>
+      </div>
+      <div id="nutrition-output" class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-4"></div>
+    </section>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="log-date" class="block text-xs font-bold text-gray-700 mb-1">วันที่พ่น <span class="text-red-600">*</span></label>
-              <input type="date" id="log-date" required class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-durian-600 focus:ring-2 focus:ring-durian-200" />
-            </div>
-            <div>
-              <label for="log-plot" class="block text-xs font-bold text-gray-700 mb-1">แปลง / โซน <span class="text-red-600">*</span></label>
-              <input type="text" id="log-plot" required placeholder="เช่น แปลง A โซนเนินเขา" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-durian-600 focus:ring-2 focus:ring-durian-200" />
-            </div>
-          </div>
+    <!-- แท็บ 4: คลังยาและ 2 ตัวบวก -->
+    <section id="tab-encyclopedia" class="panel-fade hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">คลังตัวยากำจัดแมลง โรคพืช และสูตร 2 ตัวบวก</h2>
+          <p class="text-xs sm:text-sm text-slate-500">เลือกดูแยกตามประเภทยาแมลงหรือยาเชื้อรา ค้นหาชื่อสามัญ กลุ่ม IRAC / FRAC และสูตร 2 ตัวบวก</p>
+        </div>
+        <button type="button" onclick="toggleDualOnlyFilter()" id="btn-dual-filter" class="self-start sm:self-auto text-xs font-bold px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-950 border border-purple-200 transition">
+          ⚡ แสดงเฉพาะสูตร 2 ตัวบวก
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" data-enc-type="all" onclick="setEncTypeFilter('all')" class="enc-type-btn text-xs px-3.5 py-1.5 rounded-xl font-bold bg-durian-700 text-white shadow-xs transition">ทั้งหมด</button>
+        <button type="button" data-enc-type="insect" onclick="setEncTypeFilter('insect')" class="enc-type-btn text-xs px-3.5 py-1.5 rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-amber-50 hover:border-amber-200 transition">🐛 ยาแมลง / ไร</button>
+        <button type="button" data-enc-type="fungicide" onclick="setEncTypeFilter('fungicide')" class="enc-type-btn text-xs px-3.5 py-1.5 rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 hover:border-sky-200 transition">🦠 ยาเชื้อรา</button>
+      </div>
+      <input type="text" id="enc-search-input" oninput="renderEncyclopediaList()" placeholder="ค้นหาชื่อสาร กลุ่มสาร หรือสูตร 2 ตัวบวก..." class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs sm:text-sm focus:border-durian-600 focus:ring-2 focus:ring-durian-100 outline-none" />
+      <div id="enc-output" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
 
+    <!-- แท็บ 5: ลำดับผสมยาและรอบพ่น -->
+    <section id="tab-mixing" class="panel-fade hidden space-y-5">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-slate-900">ลำดับการผสมยาในถัง (ลดตะกอนและสารทำปฏิกิริยากัน)</h2>
+        <p class="text-xs sm:text-sm text-slate-500">เติมน้ำลงถังก่อนประมาณ 1/2 – 2/3 ถัง แล้วคนให้เข้ากันทีละขั้นตอน</p>
+      </div>
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-2xs p-5 space-y-3 text-xs sm:text-sm">
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100"><strong>1. น้ำสะอาด + สารปรับสภาพน้ำ:</strong> เติมน้ำก่อนเสมอ ห้ามเทสารเข้มข้นลงถังเปล่า</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100"><strong>2. ชนิดผง / เม็ดละลายน้ำ (WP / WDG / SP):</strong> ละลายในน้ำเล็กน้อยก่อน แล้วค่อยเทขณะกวน</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100"><strong>3. สูตรแขวนลอยเข้มข้น (SC / FL):</strong> เขย่าขวดให้เข้ากันก่อนเท ตรวจดูตะกอนหรือการแยกชั้น</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100"><strong>4. สูตรน้ำ / อิมัลชัน (SL / EC / EW) และสารบำรุงใบ:</strong> เติมหลังกลุ่มผงและ SC ในระยะใบอ่อนควรลดความซับซ้อน</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100"><strong>5. สารจับใบ + เติมน้ำให้เต็มถัง:</strong> ใส่สารจับใบช่วงท้ายเพื่อลดฟอง กวนสม่ำเสมอ และไม่ควรผสมทิ้งค้างคืน</div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-950">
+          <strong>🚫 ข้อควรระวัง:</strong> ระวังการผสมทองแดง กำมะถัน และน้ำมันปิโตรเลียมปนกัน และไม่ผสมสารเคมีฆ่าเชื้อรากับชีวภัณฑ์มีชีวิตในถังเดียวกัน
+        </div>
+      </div>
+    </section>
+
+    <!-- แท็บ 6: สมุดบันทึกการพ่น -->
+    <section id="tab-logs" class="panel-fade hidden space-y-5">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-slate-900">สมุดบันทึกการพ่นจริงในสวน</h2>
+        <p class="text-xs sm:text-sm text-slate-500">บันทึกวันที่พ่น แปลง สูตรที่ใช้ และคำนวณรอบพ่นถัดไปอัตโนมัติในเบราว์เซอร์</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <form id="log-form" class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 shadow-2xs p-5 space-y-3">
           <div>
-            <label for="log-leaf-stage" class="block text-xs font-bold text-gray-700 mb-1">ระยะใบขณะพ่น</label>
-            <select id="log-leaf-stage" onchange="updateNextDatePreview()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2 text-sm font-medium focus:border-durian-600 focus:ring-2 focus:ring-durian-200">
-              <option value="bud_break">แตกยอดอ่อน / ใบหางปลา</option>
-              <option value="young" selected>ใบอ่อน</option>
-              <option value="maturing">ใบเพสลาด</option>
-              <option value="mature_flower_prep">ใบแก่พร้อมสร้างตาดอก / สะสมอาหาร</option>
-            </select>
+            <label for="f-date" class="block text-xs font-semibold text-slate-700 mb-1">วันที่พ่น</label>
+            <input type="date" id="f-date" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
           </div>
-
           <div>
-            <label for="log-finding" class="block text-xs font-bold text-gray-700 mb-1">แมลง / โรคที่พบ</label>
-            <input type="text" id="log-finding" placeholder="เช่น พบเพลี้ยไฟระยะใบอ่อน" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-durian-600 focus:ring-2 focus:ring-durian-200" />
+            <label for="f-plot" class="block text-xs font-semibold text-slate-700 mb-1">แปลง / โซน</label>
+            <input type="text" id="f-plot" required placeholder="เช่น แปลง 1 โซนหน้าบ้าน" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
           </div>
-
           <div>
-            <label for="log-chemical" class="block text-xs font-bold text-gray-700 mb-1">สาร / สูตรที่ใช้ <span class="text-red-600">*</span></label>
-            <input type="text" id="log-chemical" required placeholder="เช่น สไปนีโทแรม (IRAC กลุ่ม 5)" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-durian-600 focus:ring-2 focus:ring-durian-200" />
+            <label for="f-chem" class="block text-xs font-semibold text-slate-700 mb-1">สาร / สูตรที่ใช้</label>
+            <input type="text" id="f-chem" required placeholder="เช่น สไปนีโทแรม หรือ สูตร 2 ตัวบวก" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+          <div class="grid grid-cols-2 gap-3 items-end">
             <div>
-              <label for="log-interval-days" class="block text-xs font-bold text-gray-700 mb-1">บวกรอบถัดไป (วัน)</label>
-              <select id="log-interval-days" onchange="updateNextDatePreview()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2 text-sm font-medium focus:border-durian-600 focus:ring-2 focus:ring-durian-200">
+              <label for="f-days" class="block text-xs font-semibold text-slate-700 mb-1">บวกรอบถัดไป (วัน)</label>
+              <select id="f-days" onchange="updateNextPreview()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
                 <option value="5">+5 วัน</option>
                 <option value="7" selected>+7 วัน</option>
                 <option value="10">+10 วัน</option>
                 <option value="14">+14 วัน</option>
-                <option value="21">+21 วัน</option>
               </select>
             </div>
             <div class="bg-durian-50 border border-durian-200 rounded-xl px-3 py-2">
-              <div class="text-[11px] text-durian-800 font-medium">วันพ่นรอบถัดไปโดยประมาณ</div>
-              <div id="next-spray-preview" class="text-sm font-bold text-durian-950">-</div>
+              <div class="text-[11px] text-durian-800">รอบถัดไป</div>
+              <div id="f-next-preview" class="text-xs sm:text-sm font-bold text-durian-950">-</div>
             </div>
           </div>
-
-          <div>
-            <label for="log-note" class="block text-xs font-bold text-gray-700 mb-1">หมายเหตุเพิ่มเติม</label>
-            <textarea id="log-note" rows="2" placeholder="เช่น พ่นช่วงเช้า รอบหน้าสลับกลุ่มสาร" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-durian-600 focus:ring-2 focus:ring-durian-200"></textarea>
-          </div>
-
-          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-durian-600 hover:bg-durian-700 text-white font-bold text-sm shadow-sm transition">
-            💾 บันทึกลงตารางการพ่นจริง
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-durian-700 hover:bg-durian-800 text-white text-sm font-bold transition">
+            💾 บันทึกลงสมุดพ่น
           </button>
         </form>
 
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-          <div class="px-4 py-3.5 bg-gray-50 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-base font-bold text-gray-800">ประวัติการพ่นจริงในสวน</h3>
-              <p class="text-xs text-gray-500">เรียงจากรอบล่าสุดไว้ด้านบน</p>
-            </div>
-            <span id="log-count-badge" class="text-xs font-bold bg-durian-100 text-durian-900 px-3 py-1 rounded-full">0 รายการ</span>
-          </div>
-          <div id="spray-log-list" class="divide-y divide-gray-100 max-h-[620px] overflow-y-auto"></div>
-        </div>
+        <div id="log-list-container" class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 shadow-2xs divide-y divide-slate-100"></div>
       </div>
     </section>
 
   </main>
 
-  <footer class="bg-bark-900 text-bark-100 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-      <div>
-        <p class="font-semibold text-white">คู่มือทุเรียน</p>
-        <p class="text-bark-100/80 text-xs mt-0.5">รันบน GitHub Pages ได้ทันทีแบบไฟล์เดียว (<code class="text-amber-300">index.html</code>)</p>
-      </div>
-      <div class="text-xs text-amber-300/90">ตรวจสอบฉลากและคำแนะนำกรมวิชาการเกษตรก่อนใช้สารทุกครั้ง</div>
+  <footer class="bg-white border-t border-slate-200/80 mt-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+      <span class="font-semibold text-slate-700">คู่มือทุเรียน</span>
+      <span>ตรวจฉลากและคำแนะนำการใช้สารก่อนพ่นทุกครั้ง</span>
     </div>
   </footer>
 
   <script>
-    const LEAF_STAGES = {
-      bud_break: {
-        id: 'bud_break',
-        label: 'แตกยอดอ่อน / ใบหางปลา',
-        icon: '🌿',
-        cycleText: 'ทุก 5 – 7 วัน',
-        defaultIntervalDays: 7,
-        hint: 'ยอดเพิ่งแตกและกางหางปลา ไวต่อเพลี้ยและหนอนมาก ควรพ่นทุก 5–7 วัน',
-        stageCaution: 'ยอดอ่อนและใบหางปลามีผิวบาง ควรพ่นช่วงเช้าตรู่หรือเย็นที่แดดอ่อน หลีกเลี่ยงความเข้มข้นสูงเกินฉลากและการผสมหลายชนิดเกินจำเป็น'
-      },
-      young: {
-        id: 'young',
-        label: 'ใบอ่อน',
-        icon: '🌱',
-        cycleText: 'ทุก 7 – 10 วัน',
-        defaultIntervalDays: 7,
-        hint: 'ใบอ่อนบอบบางมาก ควรพ่นสม่ำเสมอทุก 7–10 วัน และระวังสารที่ทำให้ใบไหม้',
-        stageCaution: 'ระยะใบอ่อนเนื้อเยื่อบาง ควรพ่นช่วงเช้าหรือเย็นเลี่ยงแดดจัด ไม่ผสมหลายชนิดเกินจำเป็น และหมุนเวียนกลุ่ม IRAC/FRAC'
-      },
-      maturing: {
-        id: 'maturing',
-        label: 'ใบเพสลาด',
-        icon: '🍃',
-        cycleText: 'ทุก 10 – 14 วัน',
-        defaultIntervalDays: 10,
-        hint: 'ใบเริ่มแข็งแรงขึ้น เหมาะคุมแมลงตกค้าง เฝ้าระวังโรคใบติด/แอนแทรคโนส และเสริมธาตุอาหาร',
-        stageCaution: 'พ่นให้ทั่วทรงพุ่มและใต้ใบ หมั่นตรวจแปลงหลังฝนตกเพื่อดักจับโรคใบติดและแอนแทรคโนส'
-      },
-      mature_flower_prep: {
-        id: 'mature_flower_prep',
-        label: 'ใบแก่พร้อมสร้างตาดอก / สะสมอาหาร',
-        icon: '🌳',
-        cycleText: 'ทุก 14 – 21 วัน',
-        defaultIntervalDays: 14,
-        hint: 'ใบแก่สมบูรณ์ เน้นสะสมอาหาร เตรียมสร้างตาดอก คุมเพลี้ยแป้ง/เพลี้ยหอย และดูแลโคนต้น',
-        stageCaution: 'ดูแลโคนต้นและรากควบคู่กัน ตรวจเพลี้ยแป้ง/เพลี้ยหอย โรคผลเน่า/ใบไหม้ และรากเน่าโคนเน่า'
-      }
+    const LEAF_INFO = {
+      bud_break: { label: 'แตกยอดอ่อน / ใบหางปลา', cycle: 'ทุก 5 – 7 วัน', note: 'ยอดบอบบางมาก พ่นเช้าหรือเย็น หลีกเลี่ยงแดดจัดและผสมหลายชนิดเกินจำเป็น' },
+      young: { label: 'ใบอ่อน', cycle: 'ทุก 7 – 10 วัน', note: 'ใบกำลังกาง ระวังใบไหม้ คุมเพลี้ยไฟ/ไก่แจ้/ไรแดง และหมุนเวียนกลุ่มสาร' },
+      maturing: { label: 'ใบเพสลาด', cycle: 'ทุก 10 – 14 วัน', note: 'ใบเริ่มแข็งแรง เฝ้าระวังโรคใบติด/แอนแทรคโนส และเสริมธาตุอาหาร' },
+      mature_prep: { label: 'ใบแก่ / สะสมอาหาร', cycle: 'ทุก 14 – 21 วัน', note: 'สะสมอาหารสำรอง ตรวจเพลี้ยแป้ง/เพลี้ยหอย โรคผลเน่า และรากเน่าโคนเน่า' }
     };
 
-    const FOLIAR_NUTRITION_DATA = {
-      bud_break: {
-        stageKey: 'bud_break',
-        title: 'แตกยอดอ่อน / ใบหางปลา',
-        icon: '🌿',
-        cycleBadge: 'รอบพ่นแนะนำ: ทุก 5 – 7 วัน',
-        goal: 'กระตุ้นการแตกยอดและการยืดของยอดอ่อน/ใบหางปลาให้สม่ำเสมอโดยไม่เกิดอาการใบไหม้',
-        npkAndTrace: [
-          { name: 'ปุ๋ยทางใบไนโตรเจน (N) พอเหมาะ แบบเจือจาง', detail: 'ช่วยสนับสนุนการแบ่งเซลล์และการเจริญของยอดอ่อน ใช้อัตราตามฉลาก' },
-          { name: 'สังกะสี (Zn) และแมกนีเซียม (Mg)', detail: 'ช่วยกระตุ้นการสร้างออกซินธรรมชาติและคลอโรฟิลล์ในยอดที่กำลังคลี่' }
-        ],
-        biostimulants: [
-          { name: 'กรดอะมิโน / สารสกัดสาหร่ายทะเล', detail: 'ช่วยลดความเครียดของยอดอ่อนจากอากาศแปรปรวน' },
-          { name: 'สารจับใบชนิดอ่อนโยน', detail: 'ช่วยให้ละอองกระจายตัวได้ดีโดยไม่เกิดคราบหนา' }
-        ],
-        intervalAndCaution: 'พ่นทุก 5 – 7 วัน พ่นช่วงเช้าหรือเย็น หลีกเลี่ยงการผสมปุ๋ยเข้มข้นร่วมกับสารหลายตัวในถังเดียว'
-      },
-      young: {
-        stageKey: 'young',
-        title: 'ใบอ่อน',
-        icon: '🌱',
-        cycleBadge: 'รอบพ่นแนะนำ: ทุก 7 – 10 วัน',
-        goal: 'เร่งการขยายขนาดแผ่นใบอ่อนให้กว้างและสมบูรณ์ เสริมความเขียวและการสังเคราะห์แสง',
-        npkAndTrace: [
-          { name: 'ปุ๋ยทางใบไนโตรเจน (N) สูงหรือสมดุล อัตราเจือจาง', detail: 'สนับสนุนการขยายพื้นที่ใบและการสร้างคลอโรฟิลล์ในช่วงใบกำลังกาง' },
-          { name: 'แมกนีเซียม (Mg), สังกะสี (Zn) และแมงกานีส (Mn)', detail: 'ช่วยให้ใบอ่อนเขียวสม่ำเสมอ ไม่ซีดเหลือง' }
-        ],
-        biostimulants: [
-          { name: 'กรดอะมิโน และสารสกัดสาหร่ายทะเล', detail: 'ช่วยลดความเครียดของใบอ่อนและส่งเสริมการขยายตัวของใบ' },
-          { name: 'กรดฟูลวิก', detail: 'ช่วยเพิ่มการดูดซึมและเคลื่อนย้ายธาตุอาหารผ่านผิวใบ' }
-        ],
-        intervalAndCaution: 'พ่นทุก 7 – 10 วัน ใบอ่อนไวต่อการไหม้ ควรตรวจความเข้ากันได้ของสารก่อนผสมและเลี่ยงแดดจัด'
-      },
-      maturing: {
-        stageKey: 'maturing',
-        title: 'ใบเพสลาด',
-        icon: '🍃',
-        cycleBadge: 'รอบพ่นแนะนำ: ทุก 10 – 14 วัน',
-        goal: 'เสริมความหนา แข็งแรง และความมันเงาของแผ่นใบให้พร้อมสร้างอาหารและต้านทานโรคใบ',
-        npkAndTrace: [
-          { name: 'ปุ๋ยทางใบสูตรสมดุล เสริมธาตุอาหารรอง-จุลธาตุ', detail: 'ช่วยสร้างโครงสร้างเซลล์ใบให้แข็งแรงขึ้น' },
-          { name: 'แคลเซียม (Ca) และโบรอน (B) ร่วมกับ Mg, Zn, Mn', detail: 'เสริมความแข็งแรงของผนังเซลล์และการเคลื่อนย้ายอาหาร' }
-        ],
-        biostimulants: [
-          { name: 'สารสกัดสาหร่ายทะเล / กรดฮิวมิก-ฟูลวิก', detail: 'ช่วยบำรุงสภาพใบและฟื้นฟูต้นหลังผ่านระยะใบอ่อน' },
-          { name: 'สารจับใบที่เหมาะสม', detail: 'ช่วยให้สารเกาะติดผิวใบได้ดีขึ้น' }
-        ],
-        intervalAndCaution: 'พ่นทุก 10 – 14 วัน ระวังผสมแคลเซียมเข้มข้นปนฟอสเฟต/ซัลเฟตเข้มข้นโดยไม่เจือจาง'
-      },
-      mature_flower_prep: {
-        stageKey: 'mature_flower_prep',
-        title: 'ใบแก่พร้อมสร้างตาดอก / สะสมอาหาร',
-        icon: '🌳',
-        cycleBadge: 'รอบพ่นแนะนำ: ทุก 14 – 21 วัน',
-        goal: 'ส่งเสริมการสะสมอาหารสำรองในใบแก่และกิ่งแขนง เตรียมความพร้อมของต้นตามแผนจัดการสวน',
-        npkAndTrace: [
-          { name: 'ปุ๋ยทางใบฟอสฟอรัสและโพแทสเซียมสูง ตามแผนจัดการต้น', detail: 'สนับสนุนการเคลื่อนย้ายอาหารและการสะสมแป้ง/น้ำตาลในเนื้อเยื่อ' },
-          { name: 'โบรอน (B), สังกะสี (Zn) และแมกนีเซียม (Mg)', detail: 'ช่วยการเคลื่อนย้ายน้ำตาลและความสมบูรณ์ของใบแก่' }
-        ],
-        biostimulants: [
-          { name: 'สารสกัดสาหร่ายทะเล', detail: 'ช่วยส่งเสริมความสมบูรณ์ของใบแก่' },
-          { name: 'การดูแลดินและระบบรากควบคู่กัน', detail: 'รากทำงานปกติและความชื้นเหมาะสมช่วยให้สะสมอาหารได้ดี' }
-        ],
-        intervalAndCaution: 'พ่นทุก 14 – 21 วัน พิจารณาสภาพทรงพุ่ม อากาศ และระยะตาดอกร่วมกันเสมอ'
-      }
-    };
-
-    const PEST_DATA = {
+    const PEST_ITEMS = {
       thrips: {
-        id: 'thrips',
-        label: 'เพลี้ยไฟ',
-        category: 'เพลี้ยดูดน้ำเลี้ยง',
-        targetParts: 'ยอดอ่อน ใบอ่อนที่กำลังกาง',
-        summary: 'ดูดน้ำเลี้ยงจากยอดและใบอ่อน ทำให้ใบหงิกงอ ขอบใบไหม้ และชะงักการเจริญเติบโต',
+        orderNo: 1,
+        name: 'เพลี้ยไฟ',
+        badge: 'รูปที่ 1 • เพลี้ยไฟ',
+        size: 'ตัวเรียวเล็ก ~1–1.5 มม. สีเหลืองอ่อน',
+        trait: 'ลำตัวเรียวแบนยาว มีขนครุยบางๆ ที่ปีก และปล้องท้ายเรียวแหลม',
+        damage: 'ยอดและใบอ่อนหงิกงอ ขอบใบไหม้แห้ง ใบแคบเสียรูปทรง',
+        where: 'ซอกยอดอ่อนที่ยังไม่กาง และด้านใต้ใบอ่อน',
+        photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thrips_tabaci,_Frankliniella_occidentalis.jpg?width=640',
         chemicals: [
-          { name: 'สไปนีโทแรม', group: 'IRAC กลุ่ม 5', role: 'ออกฤทธิ์สัมผัสและกินตาย ประสิทธิภาพสูงต่อเพลี้ยไฟ', note: 'ควรสลับกลุ่มสารกับกลุ่มอื่นเพื่อชะลอการดื้อยา' },
-          { name: 'อะบาเมกติน', group: 'IRAC กลุ่ม 6', role: 'แทรกซึมผ่านใบ ใช้คุมเพลี้ยไฟและแมลงปากดูดบางชนิด', note: 'ตรวจฉลากอัตราใช้และข้อควรระวังบนใบอ่อนเสมอ' },
-          { name: 'อิมิดาโคลพริด', group: 'IRAC กลุ่ม 4A', role: 'สารดูดซึมกลุ่มนีโอนิโคตินอยด์ ใช้ควบคุมแมลงปากดูด', note: 'ไม่ควรใช้ซ้ำติดกันหลายรอบ' }
+          { name: 'สไปนีโทแรม', group: 'IRAC 5', detail: 'ออกฤทธิ์ไวต่อเพลี้ยไฟบนยอดและใบอ่อน' },
+          { name: 'อะบาเมกติน', group: 'IRAC 6', detail: 'แทรกซึมผ่านใบได้ดี คุมเพลี้ยไฟและไรได้' },
+          { name: 'ไพโรไนซิน', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมสำหรับคุมเพลี้ยไฟ ตรวจกลุ่มสารบนฉลากก่อนสลับรอบ' },
+          { name: 'อะซีทามีพริด', group: 'IRAC 4A', detail: 'สารดูดซึมคุมเพลี้ยไฟ ควรสลับข้ามกลุ่ม IRAC' },
+          { name: 'อีฟีโพรนิล', group: 'IRAC 2B', detail: 'ตัวเลือกเพิ่มเติมสำหรับคุมเพลี้ยไฟ ใช้สลับกลุ่มเพื่อลดการดื้อยา' },
+          { name: 'ฟิโพรนิล', group: 'IRAC 2B', detail: 'ออกฤทธิ์สัมผัสและกินตาย ตรวจเงื่อนไขการใช้บนฉลากทุเรียน' }
         ],
-        notes: 'พ่นให้โดนยอดอ่อนและใต้ใบให้ทั่ว และสลับกลุ่มสาร IRAC ทุกครั้งเมื่อพ่นซ้ำ'
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full">
+          <rect width="240" height="150" fill="#4f7b18"/>
+          <path d="M0 120 Q120 75 240 30" stroke="#bef264" stroke-width="2" fill="none" opacity="0.35"/>
+          <g transform="translate(122,82) rotate(-18)">
+            <polygon points="-58,0 -36,-9 -36,9" fill="#eab308" stroke="#422006" stroke-width="1.8"/>
+            <line x1="-58" y1="0" x2="-70" y2="-4" stroke="#422006" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="-38" y="-10" width="64" height="20" rx="7" fill="#facc15" stroke="#422006" stroke-width="1.8"/>
+            <path d="M-24 -9 V9 M-10 -10 V10 M4 -10 V10 M16 -9 V9" stroke="#ca8a04" stroke-width="1.6"/>
+            <polygon points="-42,-1 22,-7 22,6 -42,4" fill="#fef9c3" fill-opacity="0.72" stroke="#a16207" stroke-width="1.3"/>
+            <circle cx="33" cy="-5" r="3.4" fill="#0f172a"/>
+            <circle cx="34" cy="4.5" r="3.4" fill="#0f172a"/>
+            <path d="M40 -4 Q58 -22 74 -36" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 3"/>
+            <path d="M16 10 L22 24 L30 26 M-2 10 L-5 24 L1 26 M-20 10 L-29 23 L-23 25" fill="none" stroke="#422006" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>`
       },
       psyllid: {
-        id: 'psyllid',
-        label: 'เพลี้ยไก่แจ้ทุเรียน',
-        category: 'เพลี้ยดูดน้ำเลี้ยง',
-        targetParts: 'ยอดแตกใหม่ ใบหางปลา และใบอ่อน',
-        summary: 'ตัวอ่อนดูดน้ำเลี้ยงและสร้างตุ่มนูนบนใบอ่อน ทำให้ใบเสียรูปทรง ใบห่อหรือร่วง',
+        orderNo: 2,
+        name: 'เพลี้ยไก่แจ้',
+        badge: 'รูปที่ 2 • เพลี้ยไก่แจ้',
+        size: 'ตัวอ่อน ~1–2 มม. มีปุยขี้ผึ้งสีขาวยาวด้านท้าย',
+        trait: 'ตัวอ่อนสีขาวอมเหลืองอ่อน มีเส้นใยปุยขี้ผึ้งสีขาวยื่นยาวฟูทางด้านท้ายบนใบเขียว',
+        damage: 'ใบอ่อนเกิดตุ่มนูนเล็กๆ ทั่วใบ ใบห่อบิดเบี้ยว ยอดชะงัก',
+        where: 'ยอดแตกใหม่ ใบหางปลา และใต้ใบอ่อน',
+        photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Phylloplecta_tripunctata_nymphs.jpg?width=640',
         chemicals: [
-          { name: 'สไปนีโทแรม', group: 'IRAC กลุ่ม 5', role: 'ใช้จัดการตัวอ่อนเพลี้ยไก่แจ้ระยะแตกยอด/ใบอ่อน/ใบเพสลาด', note: 'สลับกลุ่มสารทุกรอบ' },
-          { name: 'ไทอะมีทอกแซม หรือ อะซีตามิพริด', group: 'IRAC กลุ่ม 4A', role: 'ช่วยคุมแมลงปากดูดในระยะแตกยอด', note: 'กลุ่ม 4A เหมือนกันไม่นับว่าเป็นการสลับกลุ่ม' }
+          { name: 'สไปนีโทแรม', group: 'IRAC 5', detail: 'ใช้คุมตัวอ่อนเพลี้ยไก่แจ้ระยะแตกยอดและใบอ่อน' },
+          { name: 'ไทอะมีทอกแซม / อะซีตามิพริด', group: 'IRAC 4A', detail: 'สารดูดซึมช่วยคุมแมลงปากดูดระยะแตกยอด' },
+          { name: 'ฟูโพรเพซิน', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมสำหรับคุมเพลี้ยไก่แจ้ทุเรียน' },
+          { name: 'ฟิโพรนิล', group: 'IRAC 2B', detail: 'ใช้สลับกลุ่มสารในระยะแตกยอด ตรวจฉลากก่อนพ่น' },
+          { name: 'คาร์โบซัลแฟน', group: 'IRAC 1A', detail: 'สารกลุ่มคาร์บาเมต คุมแมลงปากดูด ระวังการพ่นซ้ำถี่' },
+          { name: 'โดอะซินอน', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมในรายการ ตรวจรายละเอียดบนฉลาก' },
+          { name: 'ไทอะมีทอกแซม', group: 'IRAC 4A', detail: 'สารดูดซึมคุมเพลี้ยไก่แจ้และแมลงปากดูด' },
+          { name: 'ไดโนทีฟูแรน', group: 'IRAC 4A', detail: 'ช่วยคุมเพลี้ยไก่แจ้บนยอดอ่อน' },
+          { name: 'อะเซทามีพริด', group: 'IRAC 4A', detail: 'ใช้ควบคุมแมลงปากดูดในระยะแตกยอด' }
         ],
-        notes: 'เริ่มสำรวจตั้งแต่เริ่มแตกใบอ่อน/หางปลา เพราะเกิดตุ่มใบแล้วตุ่มจะไม่หาย'
-      },
-      mealybug: {
-        id: 'mealybug',
-        label: 'เพลี้ยแป้ง',
-        category: 'เพลี้ยดูดน้ำเลี้ยง',
-        targetParts: 'ซอกใบ ซอกกิ่ง แขนง และผล',
-        summary: 'มีนวลแป้งสีขาวห่อหุ้ม ดูดน้ำเลี้ยงและขับน้ำหวานทำให้เกิดราดำ',
-        chemicals: [
-          { name: 'ไทอะมีทอกแซม หรือ อะซีตามิพริด', group: 'IRAC กลุ่ม 4A', role: 'ช่วยควบคุมแมลงปากดูดและลดการขยายพันธุ์ของเพลี้ยแป้ง', note: 'พ่นให้เปียกชุ่มถึงจุดเกาะกลุ่ม' },
-          { name: 'บูโพรเฟซิน', group: 'IRAC กลุ่ม 16', role: 'ยับยั้งการลอกคราบของตัวอ่อนเพลี้ยแป้ง', note: 'ตรวจดูชนิดศัตรูพืชบนฉลาก' }
-        ],
-        notes: 'พ่นให้ทั่วถึงตามซอกกิ่ง ดูแลมดที่คอยขนย้าย และสลับกลุ่มสาร IRAC'
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full">
+          <rect width="240" height="150" fill="#466819"/>
+          <path d="M24 146 Q120 75 216 4" stroke="#a3e635" stroke-width="3" fill="none" opacity="0.4"/>
+          <g transform="translate(120,74) rotate(12)">
+            <path d="M-4 6 Q-28 28 -46 54" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+            <path d="M0 6 Q-10 34 -15 56" fill="none" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M4 6 Q24 28 38 52" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="0" cy="-10" rx="10" ry="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+            <path d="M-7 -20 L-20 -30 L-16 -38 M7 -20 L20 -30 L16 -38 M-9 -6 L-20 -3 L-23 6 M9 -6 L20 -3 L23 6" fill="none" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        </svg>`
       },
       scale: {
-        id: 'scale',
-        label: 'เพลี้ยหอย',
-        category: 'เพลี้ยดูดน้ำเลี้ยง',
-        targetParts: 'กิ่งแขนง ลำต้น และใบ',
-        summary: 'เกาะติดแน่นกับกิ่งหรือใบและมีเกราะ/เปลือกหุ้มตัว ทำให้กิ่งแห้งและเกิดราดำ',
+        orderNo: 3,
+        name: 'เพลี้ยหอย',
+        badge: 'รูปที่ 3 • เพลี้ยหอย',
+        size: 'เกล็ดตุ่มเล็ก ~1–2.5 มม. กระจายตามใบและเส้นใบ',
+        trait: 'เกล็ดหรือตุ่มขนาดเล็กสีขาวนวล เหลืองอ่อน หรือน้ำตาล เกาะกระจายทำให้ใบเกิดจุดด่างซีด',
+        damage: 'ใบมีจุดด่างสีเหลือง/ขาวกระจายทั่วใบ กิ่งแห้ง และมีราดำ',
+        where: 'ตามผิวใบ เส้นกลางใบ กิ่งแขนง และลำต้น',
+        photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Scale_insect_on_Sarracenia_leaf.jpg?width=640',
         chemicals: [
-          { name: 'บูโพรเฟซิน', group: 'IRAC กลุ่ม 16', role: 'ยับยั้งการลอกคราบของตัวอ่อนระยะคลาน', note: 'ระยะตัวอ่อนระยะแรกตอบสนองได้ดีที่สุด' }
+          { name: 'บูโพรเฟซิน', group: 'IRAC 16', detail: 'ยับยั้งการลอกคราบของตัวอ่อนระยะคลาน' },
+          { name: 'ไทอะมีทอกแซม', group: 'IRAC 4A', detail: 'ช่วยคุมระยะตัวอ่อนที่กำลังดูดน้ำเลี้ยง' },
+          { name: 'อะซีทามีพริด', group: 'IRAC 4A', detail: 'ตัวเลือกคุมแมลงปากดูด ควรพ่นให้ทั่วจุดเกาะ' },
+          { name: 'คาร์โบซัลแฟน', group: 'IRAC 1A', detail: 'กลุ่มคาร์บาเมต ตรวจฉลากและระยะปลอดภัยก่อนใช้' },
+          { name: 'สไปโรเตตราเมต', group: 'IRAC 23', detail: 'เคลื่อนย้ายได้สองทาง คุมเพลี้ยหอยและเพลี้ยแป้ง' },
+          { name: 'ฟูโพรเพซิน', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมสำหรับคุมเพลี้ยหอย' }
         ],
-        notes: 'หมั่นตรวจกิ่งแขนงและตัดแต่งกิ่งที่ถูกทำลายรุนแรงออกจากแปลง'
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full">
+          <rect width="240" height="150" fill="#5c8a1e"/>
+          <line x1="16" y1="140" x2="224" y2="18" stroke="#854d0e" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="56" cy="102" rx="5.5" ry="3.8" transform="rotate(-20 56 102)" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4"/>
+          <ellipse cx="92" cy="72" rx="6" ry="4" transform="rotate(15 92 72)" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+          <ellipse cx="132" cy="48" rx="5.5" ry="3.8" fill="#fde047" stroke="#a16207" stroke-width="1.4"/>
+          <ellipse cx="156" cy="88" rx="6" ry="4" transform="rotate(20 156 88)" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4"/>
+          <ellipse cx="182" cy="54" rx="5.2" ry="3.6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+          <ellipse cx="114" cy="116" rx="5.6" ry="3.8" fill="#fde047" stroke="#a16207" stroke-width="1.4"/>
+        </svg>`
       },
       aphid: {
-        id: 'aphid',
-        label: 'เพลี้ยอ่อน',
-        category: 'เพลี้ยดูดน้ำเลี้ยง',
-        targetParts: 'ยอดอ่อน ใบอ่อนที่กำลังคลี่',
-        summary: 'รวมกลุ่มดูดน้ำเลี้ยงบริเวณยอดและใบอ่อน ทำให้ใบม้วนงอ หงิกเสียรูปทรง',
+        orderNo: 4,
+        name: 'เพลี้ยอ่อน',
+        badge: 'รูปที่ 4 • เพลี้ยอ่อน',
+        size: 'ตัวอ้วนกลมรี ~1.5–2.5 มม. สีเหลืองส้ม อยู่รวมกันเป็นกลุ่ม',
+        trait: 'ลำตัวอ้วนกลมรีสีเหลืองส้มมันวาว มีท่อคอร์นิเคิลสีดำคู่ท้ายลำตัว อยู่รวมกันหนาแน่น',
+        damage: 'ยอดอ่อนและใบอ่อนม้วนหงิก ชะงักการเจริญเติบโต มีน้ำหวานและมดตอม',
+        where: 'ปลายยอดอ่อน ใต้ใบอ่อน และช่อดอก/ผลอ่อน',
+        photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Aphis-nerii.jpg?width=640',
         chemicals: [
-          { name: 'พิเมโทรซีน หรือ ไพริฟลูควินาซอน', group: 'IRAC กลุ่ม 9B', role: 'ปรับพฤติกรรมการดูดกิน ทำให้หยุดดูดน้ำเลี้ยงและตาย', note: 'เป็นอีกทางเลือกในการหมุนเวียนกลุ่มสาร' },
-          { name: 'อิมิดาโคลพริด หรือ ไทอะมีทอกแซม', group: 'IRAC กลุ่ม 4A', role: 'ออกฤทธิ์ดูดซึมและสัมผัส ควบคุมเพลี้ยอ่อนได้ไว', note: 'สลับไปใช้กลุ่มอื่นในรอบถัดไป' }
+          { name: 'พิเมโทรซีน / ไพริฟลูควินาซอน', group: 'IRAC 9B', detail: 'ทำให้หยุดดูดน้ำเลี้ยงและตาย เหมาะสลับกับกลุ่ม 4A' },
+          { name: 'อิมิดาโคลพริด / ไทอะมีทอกแซม', group: 'IRAC 4A', detail: 'ออกฤทธิ์ดูดซึมและสัมผัส คุมเพลี้ยอ่อนได้ไว' }
         ],
-        notes: 'พ่นให้โดนใต้ใบและยอดอ่อนให้ทั่ว พร้อมสลับกลุ่มสาร'
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full">
+          <rect width="240" height="150" fill="#76a828"/>
+          <g transform="translate(86,78) rotate(-25)">
+            <ellipse cx="0" cy="0" rx="16" ry="11.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.8"/>
+            <path d="M-15 -6 L-26 -10 M-15 6 L-26 10" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M-3 -10 L-7 -20 M7 -9 L6 -20 M-3 10 L-7 20 M7 9 L6 20" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(142,62) rotate(32)">
+            <ellipse cx="0" cy="0" rx="15" ry="11" fill="#fbbf24" stroke="#78350f" stroke-width="1.8"/>
+            <path d="M-14 -5 L-25 -9 M-14 5 L-25 9" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M-3 -9.5 L-7 -19 M6 -9 L5 -19 M-3 9.5 L-7 19 M6 9 L5 19" stroke="#0f172a" stroke-width="1.7" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(132,106) rotate(-50)">
+            <ellipse cx="0" cy="0" rx="14" ry="10" fill="#f59e0b" stroke="#78350f" stroke-width="1.7"/>
+            <path d="M-13 -4.5 L-23 -8 M-13 4.5 L-23 8" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </svg>`
       },
       leafhopper: {
-        id: 'leafhopper',
-        label: 'เพลี้ยจักจั่น',
-        category: 'เพลี้ยดูดน้ำเลี้ยง',
-        targetParts: 'ใบอ่อน ใบเพสลาด และยอดอ่อน',
-        summary: 'เคลื่อนไหวว่องไว ดูดน้ำเลี้ยงทำให้เกิดจุดเหลืองซีดหรือยอดชะงัก',
+        orderNo: 5,
+        name: 'เพลี้ยจักจั่น',
+        badge: 'รูปที่ 5 • เพลี้ยจักจั่น',
+        size: 'ตัวเรียวยาว ~3–4 มม. สีเขียวสด มีจุดดำที่หัวและปลายปีก',
+        trait: 'ลำตัวเรียวยาวสีเขียว มีจุดดำเล็กๆ ที่ด้านหน้าหัวและปลายปีก เคลื่อนไหวและกระโดดไว',
+        damage: 'ใบเกิดจุดประสีเหลืองซีด ขอบใบเหลืองม้วน ยอดแคระแกร็น',
+        where: 'ใต้ใบอ่อนและใบเพสลาด',
+        photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Green_leafhopper_(Cicadella_viridis).jpg?width=640',
         chemicals: [
-          { name: 'ไดโนทีฟูแรน หรือ อิมิดาโคลพริด', group: 'IRAC กลุ่ม 4A', role: 'ช่วยควบคุมแมลงปากดูดที่เคลื่อนไหวเร็ว', note: 'สลับกลุ่มสาร IRAC เพื่อป้องกันการดื้อยา' },
-          { name: 'สไปนีโทแรม', group: 'IRAC กลุ่ม 5', role: 'ออกฤทธิ์เร็วต่อแมลงศัตรูพืชบนยอดอ่อน', note: 'ตรวจฉลากอัตราใช้และสลับกลุ่มสาร' }
+          { name: 'ไดโนทีฟูแรน / อิมิดาโคลพริด', group: 'IRAC 4A', detail: 'ช่วยคุมแมลงปากดูดที่เคลื่อนไหวไว' },
+          { name: 'สไปนีโทแรม', group: 'IRAC 5', detail: 'ออกฤทธิ์เร็วบนยอดอ่อนและใบอ่อน' },
+          { name: 'คลอไทอะนิดิน', group: 'IRAC 4A', detail: 'สารกลุ่มนีโอนิโคตินอยด์ คุมเพลี้ยจักจั่นฝอย' },
+          { name: 'ฟูโพรเพซิน', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมสำหรับคุมเพลี้ยจักจั่นฝอย' },
+          { name: 'โคลาละนิดิน', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมในรายการ ตรวจฉลากก่อนใช้' },
+          { name: 'คาร์โบซัลแฟน', group: 'IRAC 1A', detail: 'คุมแมลงปากดูด ใช้สลับกลุ่มเพื่อลดการดื้อยา' }
         ],
-        notes: 'พ่นให้ทั่วทรงพุ่มและดูแลวัชพืช/ขอบแปลงที่เป็นแหล่งอาศัย'
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full">
+          <rect width="240" height="150" fill="#4f7b18"/>
+          <line x1="128" y1="0" x2="128" y2="150" stroke="#bef264" stroke-width="3" opacity="0.45"/>
+          <g transform="translate(122,76) rotate(-90)">
+            <polygon points="-42,0 6,-12 20,0 6,12" fill="#84cc16" stroke="#365314" stroke-width="2"/>
+            <circle cx="-27" cy="-4" r="3.2" fill="#0f172a"/>
+            <circle cx="-27" cy="4" r="3.2" fill="#0f172a"/>
+            <polygon points="6,-11 26,-8.5 29,0 26,8.5 6,11" fill="#bef264" stroke="#365314" stroke-width="1.8"/>
+            <circle cx="25" cy="-3" r="2.2" fill="#0f172a"/>
+            <circle cx="25" cy="3" r="2.2" fill="#0f172a"/>
+          </g>
+        </svg>`
       },
       spider_mite: {
-        id: 'spider_mite',
-        label: 'ไรแดง / ไรแมงมุม',
-        category: 'ไรศัตรูพืช',
-        targetParts: 'ด้านใต้ใบ (ใบอ่อนและใบเพสลาด)',
-        summary: 'ดูดน้ำเลี้ยงจากเซลล์ผิวใบ ทำให้เกิดจุดสีเหลืองซีด ใบสากด้านหรือสีสนิม',
+        orderNo: 6,
+        name: 'ไรแดง',
+        badge: 'รูปที่ 6 • ไรแดง',
+        size: 'ตัวจิ๋ว < 0.5 มม. สีแดงสดอมส้ม มี 8 ขาพร้อมขนสั้น',
+        trait: 'ลำตัวกลมรีสีแดงสดอมส้ม มีขา 8 ขาสีส้มแดงและมีขนสั้นๆ กระจายตามลำตัวและขา',
+        damage: 'ใบด้านบนเป็นจุดประเหลือง/ขาวซีด ใบหม่นสากคล้ายสีสนิมและร่วงง่าย',
+        where: 'ด้านใต้ใบอ่อนและใบเพสลาด โดยเฉพาะช่วงอากาศร้อนแห้ง',
+        photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Red_spider_mite_(Tetranychus_urticae).jpg?width=640',
         chemicals: [
-          { name: 'อะบาเมกติน', group: 'IRAC กลุ่ม 6', role: 'แทรกซึมผ่านใบได้ดี ใช้คุมไรแดงและเพลี้ยใต้ใบ', note: 'พ่นเน้นด้านใต้ใบและสลับกลุ่มกับสารกำจัดไรกลุ่มอื่น' },
-          { name: 'ไพริดาเบน หรือ เฟนไพร็อกซิเมต', group: 'IRAC กลุ่ม 21A', role: 'สารกำจัดไรเฉพาะทาง ใช้สลับกลุ่มเพื่อลดการดื้อยา', note: 'ไรดื้อยาง่าย ควรหมุนเวียนกลุ่มสารตามฉลาก' }
+          { name: 'อะบาเมกติน', group: 'IRAC 6', detail: 'ซึมผ่านใบลงด้านใต้ใบได้ดี ใช้คุมไรแดง' },
+          { name: 'ไพริดาเบน / เฟนไพร็อกซิเมต', group: 'IRAC 21A', detail: 'สารกำจัดไรเฉพาะทาง ใช้สลับกลุ่มลดการดื้อยา' },
+          { name: 'โพรีเนน', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมสำหรับคุมไรแดง' },
+          { name: 'โรมฟาพาซูริน', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมสำหรับคุมไรแดง' },
+          { name: 'โพรพาร์ไกต์', group: 'IRAC 12C', detail: 'สารกำจัดไรกลุ่มสัมผัส ระวังใบไหม้ช่วงอากาศร้อนจัด' },
+          { name: 'สไปโรมีโซเฟน', group: 'IRAC 23', detail: 'คุมไรแดงและไรศัตรูพืช ควรพ่นให้โดนใต้ใบ' },
+          { name: 'โพรทาเรอีอ๊อกลี', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมสำหรับคุมไรแดง' },
+          { name: 'โซพลูนู่โทเฟน', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมสำหรับคุมไรแดง' },
+          { name: 'สไปโรมีโดลเฟน', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมสำหรับคุมไรแดง' }
         ],
-        notes: 'ระบาดรุนแรงในอากาศร้อนแห้ง ควรพ่นเน้นใต้ใบให้ทั่วถึง'
+        svg: `<svg viewBox="0 0 240 150" class="w-full h-full">
+          <rect width="240" height="150" fill="#4f7b18"/>
+          <g transform="translate(120,76) rotate(-22)">
+            <path d="M9 -7 L26 -28 L39 -34 M4 -8 L19 -34 L25 -48 M-3 -8 L-9 -32 L-3 -46 M-12 -7 L-28 -27 L-40 -31" fill="none" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+            <path d="M9 7 L26 28 L39 34 M4 8 L19 34 L25 48 M-3 8 L-9 32 L-3 46 M-12 7 L-28 27 L-40 31" fill="none" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="-1.5" cy="0" rx="22" ry="16" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.2"/>
+          </g>
+        </svg>`
+      }
+    };
+
+    const EXTRA_PESTS = {
+      mealybug: {
+        name: 'เพลี้ยแป้ง',
+        where: 'ซอกใบ ซอกกิ่ง ขั้วผล และผิวผลที่สัมผัสกัน',
+        chemicals: [
+          { name: 'บูโพรเฟซิน', group: 'IRAC 16', detail: 'ยับยั้งการลอกคราบของตัวอ่อนเพลี้ยแป้ง' },
+          { name: 'ไทอะมีทอกแซม', group: 'IRAC 4A', detail: 'ช่วยคุมเพลี้ยแป้งระยะเริ่มต้น' },
+          { name: 'คาร์โบซัลแฟน', group: 'IRAC 1A', detail: 'ใช้คุมเพลี้ยแป้งตามจุดอับ ตรวจฉลากก่อนพ่น' },
+          { name: 'ไดโนทีฟูแรน', group: 'IRAC 4A', detail: 'ช่วยคุมแมลงปากดูด ควรพ่นให้เข้าถึงซอก' }
+        ]
       },
       caterpillar: {
-        id: 'caterpillar',
-        label: 'หนอนกินใบ / หนอนเจาะยอด / หนอนกัดกินผล',
-        category: 'หนอนศัตรูพืช',
-        targetParts: 'ยอดอ่อน ใบอ่อน กิ่งแขนง หรือผล',
-        summary: 'กัดกินเนื้อใบ ขอบใบ หรือเจาะทำลายยอดอ่อนและส่วนพืช',
+        name: 'หนอนกินใบ / เจาะยอด',
+        where: 'ยอดอ่อน ใบอ่อน และทรงพุ่มด้านใน',
         chemicals: [
-          { name: 'อีมาเมกติน เบนโซเอต', group: 'IRAC กลุ่ม 6', role: 'กินตายและสัมผัส ซึมผ่านเนื้อเยื่อใบได้ดี', note: 'ระวังการนับซ้ำกลุ่ม 6 หากเพิ่งใช้อะบาเมกติน' },
-          { name: 'คลอร์แอนทรานิลิโพรล', group: 'IRAC กลุ่ม 28', role: 'ออกฤทธิ์ต่อกล้ามเนื้อหนอน ทำให้หนอนหยุดกินเร็ว', note: 'เหมาะใช้สลับกลุ่มกับ IRAC กลุ่ม 5 หรือกลุ่ม 6' },
-          { name: 'สไปนีโทแรม', group: 'IRAC กลุ่ม 5', role: 'ช่วยควบคุมหนอนวัยอ่อนและแมลงร่วมตามฉลาก', note: 'สลับกลุ่มสาร IRAC ทุกครั้ง' }
-        ],
-        notes: 'พ่นให้ทั่วทรงพุ่มและเก็บใบ/ยอดที่ถูกทำลายออกจากแปลง'
+          { name: 'สไปนีโทแรม', group: 'IRAC 5', detail: 'คุมหนอนวัยอ่อนและแมลงปากดูดบนยอดอ่อน' },
+          { name: 'คลอร์แอนทรานิลิโพรล', group: 'IRAC 28', detail: 'คุมหนอนกินใบและหนอนเจาะได้ดี' }
+        ]
       },
-      beetle_borer: {
-        id: 'beetle_borer',
-        label: 'ด้วงปีกแข็ง / ด้วงหนวดยาว / ด้วงเจาะลำต้น',
-        category: 'ด้วงและแมลงเจาะ',
-        targetParts: 'ลำต้น กิ่งแขนง โคนต้น และใบ/ยอด',
-        summary: 'กัดกินใบ/เปลือก หรือตัวหนอนเจาะเข้าไปในเนื้อไม้ ทำให้กิ่งหรือต้นทรุดโทรม',
+      fruit_borer: {
+        name: 'หนอนเจาะผลทุเรียน',
+        where: 'ผิวผลทุเรียน รอยต่อพู และผลที่เบียดกัน',
         chemicals: [
-          { name: 'ไบเฟนทริน หรือ คาร์บาริล', group: 'IRAC กลุ่ม 3A / ตามฉลาก', role: 'ใช้ป้องกันกำจัดด้วงศัตรูพืชตามเงื่อนไขที่ได้รับอนุญาต', note: 'ต้องตรวจสอบข้อกำหนดฉลากที่ได้รับอนุญาตอย่างเคร่งครัด' }
-        ],
-        notes: 'หมั่นตรวจขุยไม้หรือรอยเจาะ แต่งกิ่งแห้งเผาทำลายนอกแปลง และใช้สารตามฉลากที่ได้รับอนุญาต'
+          { name: 'ไซเปอร์เมทริน', group: 'IRAC 3A', detail: 'สารกลุ่มไพรีทรอยด์ ใช้คุมหนอนเจาะ ตรวจระยะหยุดพ่นก่อนเก็บเกี่ยว' },
+          { name: 'เดลทาเมทริน', group: 'IRAC 3A', detail: 'ออกฤทธิ์น็อกไว ควรสลับกลุ่มสารและตรวจฉลากทุเรียน' },
+          { name: 'เทรโบซัลแฟน', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมสำหรับหนอนเจาะผลทุเรียน' },
+          { name: 'เบตา-ไซฟลูทริน', group: 'IRAC 3A', detail: 'กลุ่มไพรีทรอยด์ ระวังการพ่นซ้ำและตรวจเงื่อนไขบนฉลาก' }
+        ]
       },
-      true_bug: {
-        id: 'true_bug',
-        label: 'มวน / แมลงดูดน้ำเลี้ยงอื่นๆ',
-        category: 'มวนและแมลงดูดอื่นๆ',
-        targetParts: 'ยอดอ่อน ใบอ่อน ก้านช่อ หรือผลอ่อน',
-        summary: 'เจาะดูดน้ำเลี้ยงทำให้เกิดรอยช้ำ จุดดำ หรือยอด/ใบ/ผลอ่อนร่วง',
+      seed_borer: {
+        name: 'หนอนเจาะเมล็ดทุเรียน',
+        where: 'ภายในผลและเมล็ดทุเรียน',
         chemicals: [
-          { name: 'ไทอะมีทอกแซม หรือ อิมิดาโคลพริด', group: 'IRAC กลุ่ม 4A', role: 'ช่วยควบคุมแมลงปากดูดและมวนบางชนิดตามฉลาก', note: 'สลับกลุ่มสาร IRAC เพื่อชะลอการดื้อยา' },
-          { name: 'แลมบ์ดา-ไซฮาโลทริน', group: 'IRAC กลุ่ม 3A', role: 'ออกฤทธิ์น็อกดาวน์และสัมผัสตามเงื่อนไขฉลาก', note: 'ระวังการกระตุ้นให้ไรแดงระบาดหากใช้ซ้ำบ่อย' }
-        ],
-        notes: 'สำรวจทรงพุ่มและขอบแปลงที่เป็นแหล่งอาศัย และสลับกลุ่มสาร IRAC'
+          { name: 'ฟลูสเนต', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมในรายการสำหรับหนอนเจาะเมล็ดทุเรียน' },
+          { name: 'คลอร์ไพริฟอส', group: 'IRAC 1B', detail: 'สารกลุ่มออร์กาโนฟอสเฟต ตรวจสถานะและการอนุญาตใช้บนฉลากก่อนเสมอ' },
+          { name: 'ไตรคลอร์ฟอน', group: 'IRAC 1B', detail: 'กลุ่มออร์กาโนฟอสเฟต ตรวจฉลากและระยะปลอดภัยก่อนใช้' },
+          { name: 'โซลาเนต', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมในรายการ ตรวจรายละเอียดบนฉลาก' },
+          { name: 'เบลลานอน', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมในรายการ ตรวจรายละเอียดบนฉลาก' }
+        ]
+      },
+      longhorn_beetle: {
+        name: 'ด้วงหนวดยาวเจาะลำต้น',
+        where: 'เปลือกกิ่งใหญ่ ลำต้น และโคนกิ่งแขนง',
+        chemicals: [
+          { name: 'ไซเปอร์เมทริน', group: 'IRAC 3A', detail: 'ใช้คุมด้วงหนวดยาวเจาะลำต้น ตรวจฉลากก่อนใช้' },
+          { name: 'คลอร์ไพริฟอส', group: 'IRAC 1B', detail: 'กลุ่มออร์กาโนฟอสเฟต ตรวจสถานะและการอนุญาตใช้บนฉลากก่อนเสมอ' },
+          { name: 'ฟลูสเนต', group: 'ตามฉลาก', detail: 'ตัวเลือกเพิ่มเติมในรายการสำหรับด้วงหนวดยาวเจาะลำต้น' }
+        ]
+      },
+      bark_beetle: {
+        name: 'มอด',
+        where: 'กิ่งแห้ง กิ่งอ่อนแอ และลำต้นทุเรียน',
+        chemicals: [
+          { name: 'ไซเปอร์เมทริน', group: 'IRAC 3A', detail: 'ใช้คุมมอดเจาะกิ่ง/ลำต้น ร่วมกับการตัดแต่งกิ่งแห้งทำลาย' },
+          { name: 'คลอร์ไพริฟอส', group: 'IRAC 1B', detail: 'กลุ่มออร์กาโนฟอสเฟต ตรวจสถานะและการอนุญาตใช้บนฉลากก่อนเสมอ' }
+        ]
       }
     };
 
-    const DISEASE_DATA = {
-      rhizoctonia: {
-        id: 'rhizoctonia',
-        label: 'โรคใบติด / ใบแห้ง / แอนแทรคโนส',
-        summary: 'เกิดแผลฉ่ำน้ำสีน้ำตาลบนใบ เชื่อมโยงกันด้วยเส้นใย หรือแผลจุดสีน้ำตาลถึงดำ ทำให้ใบแห้งและร่วง',
+    const DISEASE_ITEMS = {
+      leaf_spot: {
+        name: 'โรคใบติด / แอนแทรคโนส',
         chemicals: [
-          { name: 'อะซอกซีสโตรบิน / ไพราโคลสโตรบิน', group: 'FRAC กลุ่ม 11', role: 'ยับยั้งการหายใจของเชื้อรา ปกป้องใบได้ดี', note: 'จุดเด่น: ป้องกันและคุมระยะต้นได้ดี สลับกับกลุ่ม 3 หรือ M03' },
-          { name: 'ไดฟีโนโคนาโซล / เตบูโคนาโซล', group: 'FRAC กลุ่ม 3', role: 'ยับยั้งการสร้างสเตอรอลของผนังเซลล์เชื้อรา', note: 'จุดเด่น: ซึมเข้าเนื้อเยื่อและช่วยหยุดการลุกลามของแผลได้ดี' },
-          { name: 'แมนโคเซบ', group: 'FRAC กลุ่ม M03', role: 'สารสัมผัสออกฤทธิ์หลายตำแหน่ง', note: 'จุดเด่น: ดื้อยายาก เหมาะใช้เป็นฐานป้องกันหรือสลับกลุ่ม' }
-        ],
-        notes: 'เก็บใบที่เป็นโรคทั้งบนต้นและที่ร่วงหล่นออกจากแปลง ลดความชื้นในทรงพุ่ม'
-      },
-      phytophthora: {
-        id: 'phytophthora',
-        label: 'โรครากเน่าโคนเน่า',
-        summary: 'เกิดจากเชื้อไฟทอปทอร่า ทำลายราก โคนต้น กิ่ง หรือใบ มีอาการฉ่ำน้ำ เน่า และน้ำเยิ้ม',
-        chemicals: [
-          { name: 'ฟอสโฟเนต / กรดฟอสฟอริก', group: 'FRAC กลุ่ม P07', role: 'เคลื่อนย้ายได้ทั้งทางใบและทางท่อลำเลียง', note: 'จุดเด่น: เคลื่อนย้ายได้สองทาง ช่วยคุ้มครองทั้งทรงพุ่มและรากตามฉลาก' },
-          { name: 'เมทาแลกซิล / เมทาแลกซิล-เอ็ม', group: 'FRAC กลุ่ม 4', role: 'สารเฉพาะเจาะจงต่อเชื้อกลุ่มไฟทอปทอร่า', note: 'จุดเด่น: ออกฤทธิ์จำเพาะต่อไฟทอปทอร่าได้ดีมาก ควรสลับกลุ่ม' }
-        ],
-        notes: 'แก้ที่ระบบระบายน้ำและเปิดโคนไม่ให้น้ำขังควบคู่กัน'
-      },
-      fruit_rot_blight: {
-        id: 'fruit_rot_blight',
-        label: 'โรคผลเน่า / ใบไหม้ / กิ่งแห้ง',
-        summary: 'เกิดแผลเน่าฉ่ำน้ำ ใบไหม้ลามจากปลาย/ขอบใบ หรือกิ่งแห้งตายในช่วงฝนตกชุก',
-        chemicals: [
-          { name: 'คอปเปอร์ออกซีคลอไรด์ / คอปเปอร์ไฮดรอกไซด์', group: 'FRAC กลุ่ม M01', role: 'สารกลุ่มทองแดงออกฤทธิ์สัมผัสหลายตำแหน่ง', note: 'จุดเด่น: คุ้มค่า ลดการดื้อยาได้ดี ระวังการไหม้บนใบอ่อน/ดอก/ผลอ่อน' },
-          { name: 'ฟลูโอไพแรม หรือ บอสคาลิด', group: 'FRAC กลุ่ม 7', role: 'ช่วยยับยั้งการหายใจของเชื้อราตามข้อบ่งใช้บนฉลาก', note: 'จุดเด่น: เป็นทางเลือกสลับกลุ่มนอกเหนือจากกลุ่ม 3 และ 11' }
-        ],
-        notes: 'ตัดแต่งกิ่งแห้งและเก็บผล/ใบที่เป็นโรคออกจากแปลง ตรวจระยะหยุดพ่นเสมอ'
+          { name: 'อะซอกซีสโตรบิน / ไพราโคลสโตรบิน', group: 'FRAC 11', detail: 'ป้องกันการงอกของสปอร์เชื้อราได้ดี' },
+          { name: 'แมนโคเซบ', group: 'FRAC M03', detail: 'สารสัมผัสหลายตำแหน่ง สลับกลุ่มลดการดื้อยา' }
+        ]
       }
     };
 
-    const INSECTICIDE_ENCYCLOPEDIA = [
-      { id: 'imidacloprid', name: 'อิมิดาโคลพริด', group: 'IRAC กลุ่ม 4A', actionType: 'ดูดซึม + สัมผัส + กินตาย', targets: 'เพลี้ยไฟ เพลี้ยไก่แจ้ เพลี้ยอ่อน เพลี้ยจักจั่น และแมลงปากดูด', targetTags: ['sucking'], highlight: 'จุดเด่น: ดูดซึมเคลื่อนย้ายในพืชได้ดี คุมแมลงปากดูดระยะเริ่มต้นได้ชัดเจน ควรสลับข้ามกลุ่ม IRAC' },
-      { id: 'thiamethoxam', name: 'ไทอะมีทอกแซม', group: 'IRAC กลุ่ม 4A', actionType: 'ดูดซึมเร็ว + สัมผัส + กินตาย', targets: 'เพลี้ยไฟ เพลี้ยไก่แจ้ เพลี้ยอ่อน เพลี้ยแป้ง เพลี้ยจักจั่น และมวนดูดน้ำเลี้ยง', targetTags: ['sucking', 'mealy_scale'], highlight: 'จุดเด่น: ดูดซึมเข้าสู่เนื้อเยื่อพืชได้รวดเร็ว ลดการดูดกินของแมลงปากดูดไว' },
-      { id: 'acetamiprid', name: 'อะซีตามิพริด', group: 'IRAC กลุ่ม 4A', actionType: 'สัมผัส + กินตาย + ซึมเฉพาะที่', targets: 'เพลี้ยไฟ เพลี้ยไก่แจ้ เพลี้ยอ่อน เพลี้ยแป้ง และแมลงปากดูด', targetTags: ['sucking', 'mealy_scale'], highlight: 'จุดเด่น: ออกฤทธิ์ไวต่อแมลงปากดูดบนใบและยอดอ่อน ระวังการนับซ้ำกลุ่ม IRAC 4A' },
-      { id: 'dinotefuran', name: 'ไดโนทีฟูแรน', group: 'IRAC กลุ่ม 4A', actionType: 'ดูดซึมไว + สัมผัส + กินตาย', targets: 'เพลี้ยจักจั่น เพลี้ยไฟ เพลี้ยอ่อน และแมลงปากดูด', targetTags: ['sucking'], highlight: 'จุดเด่น: ละลายน้ำและดูดซึมไว ช่วยคุมแมลงปากดูดที่เคลื่อนไหวเร็วได้ดี' },
-      { id: 'abamectin', name: 'อะบาเมกติน', group: 'IRAC กลุ่ม 6', actionType: 'แทรกซึมผ่านใบ + กินตาย + สัมผัส', targets: 'ไรแดง / ไรแมงมุม เพลี้ยไฟ และแมลงปากดูดบางชนิด', targetTags: ['mite', 'sucking'], highlight: 'จุดเด่น: ซึมผ่านผิวใบลงสู่ด้านใต้ใบได้ดี เข้าถึงไรแดงและเพลี้ยไฟที่หลบอยู่ใต้ใบได้มีประสิทธิภาพ' },
-      { id: 'emamectin-benzoate', name: 'อีมาเมกติน เบนโซเอต', group: 'IRAC กลุ่ม 6', actionType: 'กินตาย + ซึมผ่านเนื้อเยื่อใบ', targets: 'หนอนกินใบ หนอนเจาะยอด และหนอนกัดกินผล', targetTags: ['worm_beetle'], highlight: 'จุดเด่น: ออกฤทธิ์แรงต่อหนอน ทำให้หนอนหยุดกินเร็ว ซึมเข้าชั้นผิวใบได้ดี' },
-      { id: 'spinetoram-spinosad', name: 'สไปนีโทแรม / สปิโนแซด', group: 'IRAC กลุ่ม 5', actionType: 'สัมผัส + กินตาย + แทรกซึมเนื้อเยื่อใบ', targets: 'เพลี้ยไฟ เพลี้ยไก่แจ้ หนอนกินใบ/หนอนเจาะยอด และแมลงปากดูดบางชนิด', targetTags: ['sucking', 'worm_beetle'], highlight: 'จุดเด่น: กลุ่มหลักที่นิยมใช้จัดการเพลี้ยไฟและเพลี้ยไก่แจ้บนยอดอ่อน/ใบอ่อน ออกฤทธิ์เร็ว' },
-      { id: 'chlorfenapyr', name: 'คลอร์ฟีนาเพอร์', group: 'IRAC กลุ่ม 13', actionType: 'กินตายและสัมผัส (ออกฤทธิ์ต่อพลังงานในเซลล์)', targets: 'ไรศัตรูพืช หนอน และแมลงปากดูดตามฉลาก', targetTags: ['mite', 'worm_beetle', 'sucking'], highlight: 'จุดเด่น: กลไกต่างจากกลุ่มประสาททั่วไป เหมาะใช้สลับกลุ่มแก้ปัญหาแมลง/ไรที่ดื้อสารกลุ่มเดิม' },
-      { id: 'tolfenpyrad', name: 'โทลเฟนไพแรด', group: 'IRAC กลุ่ม 21A', actionType: 'สัมผัสและกินตาย ยับยั้งการหายใจระดับเซลล์', targets: 'เพลี้ยไฟ เพลี้ยอ่อน ไรศัตรูพืช และแมลงดูดน้ำเลี้ยง', targetTags: ['sucking', 'mite'], highlight: 'จุดเด่น: ออกฤทธิ์ค่อนข้างไวต่อทั้งเพลี้ยและไรบางชนิด ช่วยเสริมการหมุนเวียนกลุ่ม IRAC' },
-      { id: 'pymetrozine-pyrifluquinazon', name: 'พิเมโทรซีน / ไพริฟลูควินาซอน', group: 'IRAC กลุ่ม 9B', actionType: 'ปรับพฤติกรรมการดูดกิน', targets: 'เพลี้ยอ่อน เพลี้ยจักจั่น และแมลงปากดูดบางชนิด', targetTags: ['sucking'], highlight: 'จุดเด่น: ทำให้แมลงปากดูดหยุดดูดน้ำเลี้ยงทันทีและค่อยๆ ตาย เป็นคนละกลุ่มกับกลุ่ม 4A' },
-      { id: 'neem-oil-sulfur', name: 'สารสกัดสะเดา / น้ำมันปิโตรเลียมออยล์ / ซัลเฟอร์', group: 'IRAC กลุ่ม 18B / สารเสริมกายภาพและกำมะถัน', actionType: 'ยับยั้งการกิน/ลอกคราบ หรือคลุมผิว', targets: 'เพลี้ยไฟ เพลี้ยอ่อน เพลี้ยแป้ง เพลี้ยหอย และไรแดง', targetTags: ['bio_oil', 'mite', 'sucking', 'mealy_scale'], highlight: 'จุดเด่น: เสริมการจัดการแบบผสมผสาน ระวังอาการใบไหม้หากพ่นตอนแดดจัดหรือผสมสารที่ห้ามผสม' },
-      { id: 'dual-thiamethoxam-lambdacyhalothrin', name: 'ไทอะมีทอกแซม + แลมบ์ดา-ไซฮาโลทริน (สูตรผสมสำเร็จ 2 ตัวบวก)', group: 'IRAC กลุ่ม 4A + กลุ่ม 3A', actionType: 'ดูดซึมและน็อกดาวน์ (2 ตัวบวก)', targets: 'เพลี้ยไฟ เพลี้ยไก่แจ้ เพลี้ยอ่อน เพลี้ยจักจั่น มวน และหนอน/แมลงปากดูดกัด', targetTags: ['dual_combo', 'sucking', 'worm_beetle'], highlight: 'จุดเด่น: สูตรผสมสำเร็จ 2 ตัวบวกในขวดเดียว ผสานดูดซึมกับน็อกไว ต้องนับรวมทั้งกลุ่ม 4A และ 3A เมื่อสลับกลุ่มในรอบถัดไป' },
-      { id: 'dual-abamectin-thiamethoxam', name: 'อะบาเมกติน + ไทอะมีทอกแซม (สูตรผสมสำเร็จ 2 ตัวบวก)', group: 'IRAC กลุ่ม 6 + กลุ่ม 4A', actionType: 'แทรกซึมผ่านใบ + ดูดซึมเคลื่อนย้าย (2 ตัวบวก)', targets: 'เพลี้ยไฟ ไรแดง / ไรแมงมุม เพลี้ยไก่แจ้ เพลี้ยอ่อน และแมลงปากดูด', targetTags: ['dual_combo', 'sucking', 'mite'], highlight: 'จุดเด่น: สูตรผสมสำเร็จ 2 ตัวบวก ผสานสารซึมผ่านใบคุมไร/เพลี้ยใต้ใบเข้ากับสารดูดซึมกลุ่ม 4A' },
-      { id: 'dual-chlorantraniliprole-thiamethoxam', name: 'คลอร์แอนทรานิลิโพรล + ไทอะมีทอกแซม (สูตรผสมสำเร็จ 2 ตัวบวก)', group: 'IRAC กลุ่ม 28 + กลุ่ม 4A', actionType: 'คุมหนอน + ดูดซึมคุมแมลงปากดูด (2 ตัวบวก)', targets: 'หนอนกินใบ หนอนเจาะยอด เพลี้ยไฟ เพลี้ยไก่แจ้ เพลี้ยอ่อน และแมลงปากดูด', targetTags: ['dual_combo', 'worm_beetle', 'sucking'], highlight: 'จุดเด่น: สูตรผสมสำเร็จ 2 ตัวบวก ครอบคลุมทั้งหนอนและแมลงปากดูดด้วยกลไกต่างกลุ่มกัน (กลุ่ม 28 และ 4A)' },
-      { id: 'dual-emamectin-lufenuron', name: 'อีมาเมกติน เบนโซเอต + ลูเฟนนูรอน (สูตรผสมสำเร็จ 2 ตัวบวก)', group: 'IRAC กลุ่ม 6 + กลุ่ม 15', actionType: 'กินตาย/แทรกซึม + ยับยั้งการลอกคราบ/ฟักไข่ (2 ตัวบวก)', targets: 'หนอนกินใบ หนอนเจาะยอด และหนอนกัดกินผล', targetTags: ['dual_combo', 'worm_beetle'], highlight: 'จุดเด่น: สูตรผสมสำเร็จ 2 ตัวบวก ผสานหยุดกินไวกับตัดวงจรการลอกคราบ/ฟักไข่ของหนอน' },
-      { id: 'dual-pyriproxyfen-fenpyroximate', name: 'ไพริพร็อกซิเฟน + เฟนไพร็อกซิเมต (สูตรผสมสำเร็จ 2 ตัวบวก)', group: 'IRAC กลุ่ม 7C + กลุ่ม 21A', actionType: 'คุมการเจริญเติบโตของไข่/ตัวอ่อน + กำจัดไร (2 ตัวบวก)', targets: 'ไรแดง / ไรแมงมุม และไรศัตรูพืชตามฉลาก', targetTags: ['dual_combo', 'mite'], highlight: 'จุดเด่น: สูตรผสมสำเร็จ 2 ตัวบวก เสริมฤทธิ์ลดการฟัก/พัฒนาของตัวอ่อนและคุมไรได้ต่อเนื่อง' }
+    const ENCYCLOPEDIA_ITEMS = [
+      { name: 'สไปนีโทแรม / สปิโนแซด', group: 'IRAC 5', category: 'insect', kind: 'แมลง', dual: false, pests: ['thrips', 'psyllid', 'leafhopper', 'caterpillar'], desc: 'คุมเพลี้ยไฟ เพลี้ยไก่แจ้ และหนอนวัยอ่อน ออกฤทธิ์เร็ว' },
+      { name: 'อะบาเมกติน', group: 'IRAC 6', category: 'insect', kind: 'ไร / แมลง', dual: false, pests: ['thrips', 'spider_mite'], desc: 'แทรกซึมผ่านใบได้ดี ใช้คุมไรแดงและเพลี้ยไฟใต้ใบ' },
+      { name: 'ไทอะมีทอกแซม / อิมิดาโคลพริด', group: 'IRAC 4A', category: 'insect', kind: 'แมลงปากดูด', dual: false, pests: ['thrips', 'psyllid', 'aphid', 'leafhopper'], desc: 'สารดูดซึมคุมเพลี้ยและแมลงปากดูด ควรสลับข้ามกลุ่ม IRAC' },
+      { name: 'บูโพรเฟซิน', group: 'IRAC 16', category: 'insect', kind: 'เพลี้ยหอย / เพลี้ยแป้ง', dual: false, pests: ['scale', 'mealybug'], desc: 'ยับยั้งการลอกคราบของตัวอ่อนเพลี้ยหอยและเพลี้ยแป้ง' },
+      { name: 'ไพโรไนซิน', group: 'ตามฉลาก', category: 'insect', kind: 'แมลงปากดูด', dual: false, pests: ['thrips'], desc: 'ตัวเลือกเพิ่มเติมสำหรับคุมเพลี้ยไฟ ตรวจรายละเอียดบนฉลากก่อนใช้' },
+      { name: 'อะซีทามีพริด', group: 'IRAC 4A', category: 'insect', kind: 'แมลงปากดูด', dual: false, pests: ['thrips', 'psyllid', 'scale'], desc: 'สารดูดซึมคุมเพลี้ยไฟ เพลี้ยไก่แจ้ และเพลี้ยหอย ควรสลับข้ามกลุ่ม IRAC' },
+      { name: 'อีฟีโพรนิล', group: 'IRAC 2B', category: 'insect', kind: 'แมลงปากดูด', dual: false, pests: ['thrips'], desc: 'ตัวเลือกเพิ่มเติมสำหรับคุมเพลี้ยไฟ ใช้สลับกลุ่มลดการดื้อยา' },
+      { name: 'ฟิโพรนิล', group: 'IRAC 2B', category: 'insect', kind: 'แมลง / เพลี้ย', dual: false, pests: ['thrips', 'psyllid'], desc: 'ออกฤทธิ์สัมผัสและกินตาย ตรวจเงื่อนไขการอนุญาตใช้บนฉลากก่อนเสมอ' },
+      { name: 'คลอไทอะนิดิน', group: 'IRAC 4A', category: 'insect', kind: 'แมลงปากดูด', dual: false, pests: ['leafhopper'], desc: 'สารกลุ่มนีโอนิโคตินอยด์ คุมเพลี้ยจักจั่นฝอย' },
+      { name: 'ฟูโพรเพซิน', group: 'ตามฉลาก', category: 'insect', kind: 'เพลี้ย / แมลงปากดูด', dual: false, pests: ['psyllid', 'scale', 'leafhopper'], desc: 'ตัวเลือกเพิ่มเติมสำหรับคุมเพลี้ยไก่แจ้ เพลี้ยหอย และเพลี้ยจักจั่นฝอย' },
+      { name: 'คาร์โบซัลแฟน', group: 'IRAC 1A', category: 'insect', kind: 'เพลี้ย / แมลงปากดูด', dual: false, pests: ['psyllid', 'scale', 'leafhopper', 'mealybug'], desc: 'สารกลุ่มคาร์บาเมต คุมเพลี้ยและแมลงปากดูด ระวังการพ่นซ้ำถี่' },
+      { name: 'ไดโนทีฟูแรน', group: 'IRAC 4A', category: 'insect', kind: 'แมลงปากดูด', dual: false, pests: ['psyllid', 'leafhopper', 'mealybug'], desc: 'ช่วยคุมเพลี้ยไก่แจ้ เพลี้ยจักจั่น และแมลงปากดูด' },
+      { name: 'โคลาละนิดิน', group: 'ตามฉลาก', category: 'insect', kind: 'แมลงปากดูด', dual: false, pests: ['leafhopper'], desc: 'ตัวเลือกเพิ่มเติมสำหรับคุมเพลี้ยจักจั่นฝอย ตรวจฉลากก่อนใช้' },
+      { name: 'โดอะซินอน', group: 'ตามฉลาก', category: 'insect', kind: 'เพลี้ยไก่แจ้', dual: false, pests: ['psyllid'], desc: 'ตัวเลือกเพิ่มเติมสำหรับคุมเพลี้ยไก่แจ้ทุเรียน ตรวจฉลากก่อนใช้' },
+      { name: 'สไปโรเตตราเมต', group: 'IRAC 23', category: 'insect', kind: 'เพลี้ยหอย / เพลี้ยแป้ง', dual: false, pests: ['scale'], desc: 'เคลื่อนย้ายได้สองทาง คุมเพลี้ยหอยและเพลี้ยแป้ง' },
+      { name: 'โพรีเนน', group: 'ตามฉลาก', category: 'insect', kind: 'ไรศัตรูพืช', dual: false, pests: ['spider_mite'], desc: 'ตัวเลือกเพิ่มเติมสำหรับคุมไรแดง' },
+      { name: 'โรมฟาพาซูริน', group: 'ตามฉลาก', category: 'insect', kind: 'ไรศัตรูพืช', dual: false, pests: ['spider_mite'], desc: 'ตัวเลือกเพิ่มเติมสำหรับคุมไรแดง' },
+      { name: 'โพรพาร์ไกต์', group: 'IRAC 12C', category: 'insect', kind: 'ไรศัตรูพืช', dual: false, pests: ['spider_mite'], desc: 'สารกำจัดไรกลุ่มสัมผัส ระวังใบไหม้ช่วงอากาศร้อนจัด' },
+      { name: 'สไปโรมีโซเฟน', group: 'IRAC 23', category: 'insect', kind: 'ไรศัตรูพืช', dual: false, pests: ['spider_mite'], desc: 'คุมไรแดงและไรศัตรูพืช ควรพ่นให้โดนใต้ใบ' },
+      { name: 'โพรทาเรอีอ๊อกลี', group: 'ตามฉลาก', category: 'insect', kind: 'ไรศัตรูพืช', dual: false, pests: ['spider_mite'], desc: 'ตัวเลือกเพิ่มเติมสำหรับคุมไรแดง' },
+      { name: 'โซพลูนู่โทเฟน', group: 'ตามฉลาก', category: 'insect', kind: 'ไรศัตรูพืช', dual: false, pests: ['spider_mite'], desc: 'ตัวเลือกเพิ่มเติมสำหรับคุมไรแดง' },
+      { name: 'สไปโรมีโดลเฟน', group: 'ตามฉลาก', category: 'insect', kind: 'ไรศัตรูพืช', dual: false, pests: ['spider_mite'], desc: 'ตัวเลือกเพิ่มเติมสำหรับคุมไรแดง' },
+      { name: 'ไซเปอร์เมทริน', group: 'IRAC 3A', category: 'insect', kind: 'หนอน / ด้วง / มอด', dual: false, pests: ['fruit_borer', 'longhorn_beetle', 'bark_beetle'], desc: 'กลุ่มไพรีทรอยด์ ใช้คุมหนอนเจาะผล ด้วงหนวดยาว และมอด' },
+      { name: 'เดลทาเมทริน', group: 'IRAC 3A', category: 'insect', kind: 'หนอนเจาะผล', dual: false, pests: ['fruit_borer'], desc: 'ออกฤทธิ์น็อกไว ควรสลับกลุ่มสารและตรวจฉลากทุเรียน' },
+      { name: 'เทรโบซัลแฟน', group: 'ตามฉลาก', category: 'insect', kind: 'หนอนเจาะผล', dual: false, pests: ['fruit_borer'], desc: 'ตัวเลือกเพิ่มเติมสำหรับหนอนเจาะผลทุเรียน' },
+      { name: 'เบตา-ไซฟลูทริน', group: 'IRAC 3A', category: 'insect', kind: 'หนอนเจาะผล', dual: false, pests: ['fruit_borer'], desc: 'กลุ่มไพรีทรอยด์ ตรวจเงื่อนไขการใช้บนฉลากก่อนพ่น' },
+      { name: 'ไทอะมีทอกแซม + แลมบ์ดา-ไซฮาโลทริน (2 ตัวบวก)', group: 'IRAC 4A + 3A', category: 'insect', kind: 'สูตร 2 ตัวบวก (แมลง)', dual: true, pests: ['thrips', 'psyllid', 'aphid', 'leafhopper', 'caterpillar'], desc: 'สูตรผสมสำเร็จ 2 ตัวบวก ผสานดูดซึมกับน็อกไว ต้องนับรวมทั้ง 2 กลุ่มสารเมื่อสลับรอบ' },
+      { name: 'อะบาเมกติน + ไทอะมีทอกแซม (2 ตัวบวก)', group: 'IRAC 6 + 4A', category: 'insect', kind: 'สูตร 2 ตัวบวก (แมลง/ไร)', dual: true, pests: ['thrips', 'spider_mite', 'psyllid', 'aphid', 'leafhopper'], desc: 'สูตรผสมสำเร็จ 2 ตัวบวก คุมไร/เพลี้ยใต้ใบควบคู่กับแมลงปากดูด' },
+      { name: 'คลอร์แอนทรานิลิโพรล + ไทอะมีทอกแซม (2 ตัวบวก)', group: 'IRAC 28 + 4A', category: 'insect', kind: 'สูตร 2 ตัวบวก (หนอน/เพลี้ย)', dual: true, pests: ['caterpillar', 'thrips', 'psyllid', 'aphid', 'leafhopper'], desc: 'สูตรผสมสำเร็จ 2 ตัวบวก ครอบคลุมหนอนและแมลงปากดูดต่างกลไกในขวดเดียว' },
+      { name: 'อะซอกซีสโตรบิน / ไพราโคลสโตรบิน', group: 'FRAC 11', category: 'fungicide', kind: 'ยาเชื้อรา', dual: false, pests: [], desc: 'กลุ่มสโตรบิลูริน ป้องกันการงอกของสปอร์เชื้อรา โรคใบติด และแอนแทรคโนส' },
+      { name: 'แมนโคเซบ', group: 'FRAC M03', category: 'fungicide', kind: 'ยาเชื้อรา', dual: false, pests: [], desc: 'สารสัมผัสหลายตำแหน่ง ป้องกันโรคใบติด ใบจุด และสลับกลุ่มลดการดื้อยา' },
+      { name: 'ไดฟีโนโคนาโซล / โพรพิโคนาโซล', group: 'FRAC 3', category: 'fungicide', kind: 'ยาเชื้อรา', dual: false, pests: [], desc: 'กลุ่มไตรอะโซล ดูดซึมยับยั้งเชื้อราโรคใบติด แอนแทรคโนส และราสีชมพู' },
+      { name: 'คาร์เบนดาซิม / ไทโอฟาเนต-เมทิล', group: 'FRAC 1', category: 'fungicide', kind: 'ยาเชื้อรา', dual: false, pests: [], desc: 'สารดูดซึมป้องกันและกำจัดเชื้อราโรคใบติดและแอนแทรคโนส ควรสลับกลุ่ม FRAC' },
+      { name: 'ฟอสอีทิล-อะลูมิเนียม / เมทาแลกซิล', group: 'FRAC P07 / 4', category: 'fungicide', kind: 'ยาเชื้อรา (ไฟทอปธอรา)', dual: false, pests: [], desc: 'สารดูดซึมสำหรับป้องกันและรักษาโรครากเน่าโคนเน่าและผลเน่าจากเชื้อไฟทอปธอรา' },
+      { name: 'อะซอกซีสโตรบิน + ไดฟีโนโคนาโซล (2 ตัวบวก)', group: 'FRAC 11 + 3', category: 'fungicide', kind: 'สูตร 2 ตัวบวก (เชื้อรา)', dual: true, pests: [], desc: 'สูตรผสมสำเร็จ 2 ตัวบวก ผสานป้องกันการงอกของสปอร์และหยุดแผลลุกลาม' },
+      { name: 'เมทาแลกซิล + แมนโคเซบ (2 ตัวบวก)', group: 'FRAC 4 + M03', category: 'fungicide', kind: 'สูตร 2 ตัวบวก (เชื้อรา)', dual: true, pests: [], desc: 'สูตรผสมสำเร็จ 2 ตัวบวก ผสานสารดูดซึมเฉพาะทางกับสารสัมผัสหลายตำแหน่ง' }
     ];
 
-    const FUNGICIDE_ENCYCLOPEDIA = [
-      { id: 'phosphonate', name: 'ฟอสโฟเนต / กรดฟอสฟอริก / โพแทสเซียมฟอสโฟเนต', group: 'FRAC กลุ่ม P07', actionType: 'เคลื่อนย้ายได้ทั้งสองทาง', targets: 'โรครากเน่าโคนเน่า และโรคจากเชื้อไฟทอปทอร่า', targetTags: ['phytophthora'], highlight: 'จุดเด่น: เคลื่อนย้ายได้ทั้งทางท่อน้ำและท่ออาหาร ช่วยคุ้มครองทั้งทรงพุ่มและรากตามฉลาก' },
-      { id: 'metalaxyl', name: 'เมทาแลกซิล / เมทาแลกซิล-เอ็ม', group: 'FRAC กลุ่ม 4', actionType: 'ดูดซึมและเคลื่อนย้ายในพืช', targets: 'โรครากเน่าโคนเน่า และโรคจากเชื้อไฟทอปทอร่า', targetTags: ['phytophthora'], highlight: 'จุดเด่น: ออกฤทธิ์จำเพาะต่อไฟทอปทอร่าได้ดีมาก ควรใช้สลับกลุ่มเพื่อลดการดื้อยา' },
-      { id: 'mancozeb', name: 'แมนโคเซบ', group: 'FRAC กลุ่ม M03', actionType: 'สัมผัส (หลายตำแหน่ง)', targets: 'โรคใบติด โรคแอนแทรคโนส และโรคใบจุด', targetTags: ['leaf_fruit_rot'], highlight: 'จุดเด่น: ดื้อยายาก เหมาะใช้เป็นฐานป้องกันหรือสลับกลุ่มกับสารดูดซึม' },
-      { id: 'copper-compounds', name: 'คอปเปอร์ออกซีคลอไรด์ / คอปเปอร์ไฮดรอกไซด์ / บอร์โดซ์มิกซ์เจอร์', group: 'FRAC กลุ่ม M01', actionType: 'สัมผัสหลายตำแหน่ง', targets: 'โรคผลเน่า โรคใบไหม้ โรคใบจุด และแบคทีเรีย/สาหร่ายสีส้ม', targetTags: ['bio_oil', 'leaf_fruit_rot', 'phytophthora'], highlight: 'จุดเด่น: คุ้มค่าและลดความเสี่ยงการดื้อยาได้ดี ระวังการไหม้บนใบอ่อน/ดอก/ผลอ่อน' },
-      { id: 'strobilurins', name: 'อะซอกซีสโตรบิน / ไพราโคลสโตรบิน / ไตรฟลอกซีสโตรบิน', group: 'FRAC กลุ่ม 11', actionType: 'ดูดซึมเฉพาะที่ / แทรกซึมในใบ', targets: 'โรคใบติด โรคแอนแทรคโนส โรคใบจุด และโรคใบ/ผล', targetTags: ['leaf_fruit_rot'], highlight: 'จุดเด่น: ป้องกันการงอกของสปอร์เชื้อราได้ดี ควรสลับกับกลุ่ม FRAC อื่น' },
-      { id: 'trichoderma-bacillus', name: 'ไตรโคเดอร์มา / บาซิลลัส ซับทิลิส', group: 'ชีวภัณฑ์เชื้อราและแบคทีเรียปฏิปักษ์', actionType: 'ยับยั้งเชื้อสาเหตุโรคพืช', targets: 'โรครากเน่าโคนเน่า และช่วยเสริมการป้องกันโรคใบ/แผล', targetTags: ['bio_oil', 'phytophthora', 'leaf_fruit_rot'], highlight: 'จุดเด่น: เป็นมิตรต่อสิ่งแวดล้อม ไม่ควรใช้ปนสารเคมีฆ่าเชื้อราโดยตรง' },
-      { id: 'dual-azoxystrobin-difenoconazole', name: 'อะซอกซีสโตรบิน + ไดฟีโนโคนาโซล (สูตรผสมสำเร็จ 2 ตัวบวก)', group: 'FRAC กลุ่ม 11 + กลุ่ม 3', actionType: 'ป้องกันการงอกของสปอร์ + ดูดซึมหยุดแผลลุกลาม (2 ตัวบวก)', targets: 'โรคใบติด โรคแอนแทรคโนส และโรคใบจุด', targetTags: ['dual_combo', 'leaf_fruit_rot'], highlight: 'จุดเด่น: สูตรผสมสำเร็จ 2 ตัวบวก ผสานกลุ่ม 11 และกลุ่ม 3 ครอบคลุมทั้งป้องกันและคุมแผลระยะต้น' },
-      { id: 'dual-metalaxyl-mancozeb', name: 'เมทาแลกซิล + แมนโคเซบ (สูตรผสมสำเร็จ 2 ตัวบวก)', group: 'FRAC กลุ่ม 4 + กลุ่ม M03', actionType: 'ดูดซึมจำเพาะต่อไฟทอปทอร่า + สัมผัสหลายตำแหน่ง (2 ตัวบวก)', targets: 'โรคใบไหม้ โรคผลเน่า และโรครากเน่าโคนเน่า', targetTags: ['dual_combo', 'phytophthora', 'leaf_fruit_rot'], highlight: 'จุดเด่น: สูตรผสมสำเร็จ 2 ตัวบวก ผสานสารดูดซึมเฉพาะทางกับสารสัมผัสหลายตำแหน่งช่วยลดการดื้อยา' },
-      { id: 'dual-pyraclostrobin-fluxapyroxad-boscalid', name: 'ไพราโคลสโตรบิน + ฟลักซาไพโรแซด หรือ บอสคาลิด (สูตรผสมสำเร็จ 2 ตัวบวก)', group: 'FRAC กลุ่ม 11 + กลุ่ม 7', actionType: 'ยับยั้งการหายใจของเชื้อรา 2 ตำแหน่ง (2 ตัวบวก)', targets: 'โรคแอนแทรคโนส โรคใบติด และโรคใบจุด', targetTags: ['dual_combo', 'leaf_fruit_rot'], highlight: 'จุดเด่น: สูตรผสมสำเร็จ 2 ตัวบวก เสริมประสิทธิภาพคุมโรคใบ/ผลและลดโอกาสการดื้อยา' }
-    ];
+    const NUTRITION_ITEMS = {
+      bud_break: {
+        title: 'ระยะแตกยอดอ่อน / ใบหางปลา',
+        cycle: 'ทุก 5 – 7 วัน',
+        badge: 'ยอดอ่อนบอบบาง',
+        main: 'ไนโตรเจน (N) อัตราเจือจาง + สังกะสี (Zn) + แมกนีเซียม (Mg)',
+        fertilizerFormulas: 'ตัวอย่างสูตรปุ๋ย: ปุ๋ยเกล็ด/ปุ๋ยทางใบเน้นไนโตรเจน เช่น 30-10-10 หรือ 25-5-5 อัตราเจือจาง เสริมธาตุรอง-จุลธาตุ (Mg, Zn)',
+        bio: 'กรดอะมิโน / สาหร่ายทะเล ช่วยลดความเครียดของยอดอ่อน',
+        warn: 'พ่นช่วงเช้าหรือเย็น หลีกเลี่ยงการใช้ความเข้มข้นสูงหรือผสมหลายตัวเกินไป'
+      },
+      young: {
+        title: 'ระยะใบอ่อน',
+        cycle: 'ทุก 7 – 10 วัน',
+        badge: 'ขยายแผ่นใบ',
+        main: 'ไนโตรเจน (N) สมดุล/สูงอัตราเจือจาง + Mg, Zn, Mn',
+        fertilizerFormulas: 'ตัวอย่างสูตรปุ๋ย: สูตร 25-5-5, 20-20-20 หรือ 21-7-7 อัตราเจือจาง เสริมแมกนีเซียม สังกะสี และแมงกานีส',
+        bio: 'กรดอะมิโน สาหร่ายทะเล กรดฟูลวิก ช่วยขยายแผ่นใบอ่อน',
+        warn: 'ใบอ่อนไวต่อการไหม้ ตรวจความเข้ากันได้ของสารก่อนผสมเสมอ'
+      },
+      maturing: {
+        title: 'ระยะใบเพสลาด',
+        cycle: 'ทุก 10 – 14 วัน',
+        badge: 'สร้างความแข็งแรง',
+        main: 'ปุ๋ยทางใบสูตรสมดุล + แคลเซียม (Ca) + โบรอน (B) + ธาตุเสริม',
+        fertilizerFormulas: 'ตัวอย่างสูตรปุ๋ย: สูตรเสมอ 15-15-15, 16-16-16 หรือ 20-20-20 ร่วมกับแคลเซียม-โบรอน (Ca-B) และแมกนีเซียม',
+        bio: 'สาหร่ายทะเล / กรดฮิวมิก-ฟูลวิก เสริมความหนาและแข็งแรงของใบ',
+        warn: 'ระวังผสมแคลเซียมเข้มข้นปนฟอสเฟตหรือซัลเฟตเข้มข้นโดยไม่เจือจาง'
+      },
+      mature_prep: {
+        title: 'ระยะใบแก่ / สะสมอาหาร',
+        cycle: 'ทุก 14 – 21 วัน',
+        badge: 'สะสมอาหารสำรอง',
+        main: 'ฟอสฟอรัสและโพแทสเซียมตามแผนจัดการต้น + B, Zn, Mg',
+        fertilizerFormulas: 'ตัวอย่างสูตรปุ๋ย: สูตร 0-52-34 หรือ 8-24-24 ต่อเนื่องสูตร 0-0-50 หรือ 13-0-46 ตามแผนสะสมอาหาร/เตรียมตาดอก',
+        bio: 'สาหร่ายทะเล และดูแลระบบราก/ความชื้นในดินควบคู่กัน',
+        warn: 'พิจารณาความพร้อมของทรงพุ่มและสภาพอากาศร่วมกันเสมอ'
+      }
+    };
 
-    const STORAGE_KEY = 'durian_spray_logs_v1';
-    let toastTimer = null;
-    let activeEncyclopediaCategory = 'all';
-    let activeEncyclopediaTarget = 'all';
+    const LOG_STORAGE_KEY = 'durian_manual_logs_v1';
+    const PEST_PHOTO_KEY = 'durian_pest_custom_photos_v1';
+    let showDualOnly = false;
+    let encTypeFilter = 'all';
+    let customPestPhotos = {};
+    let toastTimeout = null;
 
-    function escapeHTML(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
+    function esc(val) {
+      return String(val ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/"/g, '&quot;');
     }
 
-    function showToast(message, type = 'info') {
-      const banner = document.getElementById('toast-banner');
-      const inner = document.getElementById('toast-inner');
-      const msgEl = document.getElementById('toast-message');
-      if (!banner || !inner || !msgEl) return;
-
-      msgEl.textContent = message;
-      let palette = 'bg-gray-900 text-white border-gray-700';
-      if (type === 'success') palette = 'bg-durian-800 text-white border-durian-500';
-      if (type === 'warn') palette = 'bg-amber-900 text-amber-50 border-amber-400';
-
-      inner.className = `pointer-events-auto rounded-2xl shadow-lg border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 ${palette}`;
-      banner.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
-      banner.classList.add('opacity-100', 'translate-y-0');
-
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, 3400);
+    function showStatusToast(msg) {
+      const toast = document.getElementById('status-toast');
+      const text = document.getElementById('status-toast-text');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideStatusToast, 2800);
     }
 
-    function hideToast() {
-      const banner = document.getElementById('toast-banner');
-      if (!banner) return;
-      banner.classList.remove('opacity-100', 'translate-y-0');
-      banner.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+    function hideStatusToast() {
+      const toast = document.getElementById('status-toast');
+      if (toast) toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
     }
 
-    function selectNutritionStage(stageKey) {
-      const data = FOLIAR_NUTRITION_DATA[stageKey] || FOLIAR_NUTRITION_DATA.young;
-      const badge = document.getElementById('nutrition-active-badge');
-      if (badge) badge.textContent = `กำลังดู: ${data.title}`;
-
-      document.querySelectorAll('.nutri-tab-btn').forEach(btn => {
-        const isSelected = btn.id === `nutri-tab-${data.stageKey}`;
-        btn.className = isSelected
-          ? 'nutri-tab-btn text-left rounded-2xl border p-3 transition bg-emerald-50 border-emerald-500 shadow-2xs'
-          : 'nutri-tab-btn text-left rounded-2xl border p-3 transition bg-white hover:border-durian-400 border-gray-200';
+    function setActiveTab(tabName) {
+      const allTabs = ['lookup', 'pests', 'nutrition', 'encyclopedia', 'mixing', 'logs'];
+      allTabs.forEach(name => {
+        const panel = document.getElementById(`tab-${name}`);
+        const btn = document.getElementById(`tab-btn-${name}`);
+        const active = name === tabName;
+        if (panel) panel.classList.toggle('hidden', !active);
+        if (btn) {
+          btn.className = active
+            ? 'shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-durian-700 text-white transition'
+            : 'shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition';
+        }
       });
-
-      const detailCard = document.getElementById('nutrition-detail-card');
-      if (!detailCard) return;
-
-      const npkItems = data.npkAndTrace.map(item => `
-        <li class="rounded-xl bg-durian-50/70 border border-durian-200/70 p-3">
-          <div class="text-xs sm:text-sm font-bold text-durian-950">${escapeHTML(item.name)}</div>
-          <p class="text-xs text-gray-700 mt-1 leading-relaxed">${escapeHTML(item.detail)}</p>
-        </li>
-      `).join('');
-
-      const bioItems = data.biostimulants.map(item => `
-        <li class="rounded-xl bg-emerald-50/70 border border-emerald-200/70 p-3">
-          <div class="text-xs sm:text-sm font-bold text-emerald-950">${escapeHTML(item.name)}</div>
-          <p class="text-xs text-gray-700 mt-1 leading-relaxed">${escapeHTML(item.detail)}</p>
-        </li>
-      `).join('');
-
-      detailCard.innerHTML = `
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="text-2xl">${data.icon}</span>
-              <div>
-                <h3 class="text-base sm:text-lg font-bold text-durian-950">สูตรบำรุงทางใบระยะ: ${escapeHTML(data.title)}</h3>
-                <p class="text-xs text-gray-600 mt-0.5">${escapeHTML(data.goal)}</p>
-              </div>
-            </div>
-            <span class="text-xs font-bold bg-durian-100 text-durian-900 px-3 py-1 rounded-full">${escapeHTML(data.cycleBadge)}</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="space-y-2">
-              <h4 class="text-xs sm:text-sm font-bold text-durian-900">🌿 ปุ๋ยทางใบและธาตุอาหารหลัก/รอง/จุลธาตุ</h4>
-              <ul class="space-y-2">${npkItems}</ul>
-            </div>
-            <div class="space-y-2">
-              <h4 class="text-xs sm:text-sm font-bold text-emerald-900">💧 กรดอะมิโน สาหร่าย และสารเสริมทางใบ</h4>
-              <ul class="space-y-2">${bioItems}</ul>
-            </div>
-          </div>
-
-          <div class="rounded-xl bg-amber-50/80 border border-amber-200 p-3.5 text-xs sm:text-sm text-amber-950">
-            <span class="font-bold">⚠️ รอบพ่นและข้อควรระวังในการบำรุงระยะนี้:</span> ${escapeHTML(data.intervalAndCaution)}
-          </div>
-        </div>
-      `;
     }
 
-    function getOffsetDateISO(offsetDays) {
-      const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
-      return formatDateISO(d);
+    function getChecked(name) {
+      return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
     }
 
-    function formatDateISO(dateObj) {
-      const year = dateObj.getFullYear();
-      const month = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const day = String(dateObj.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
-    }
-
-    const DEFAULT_LOGS = [
-      {
-        id: 'sample-1',
-        date: getOffsetDateISO(-3),
-        plot: 'แปลง A โซนทุ่งราบ',
-        leafStage: 'young',
-        finding: 'พบเพลี้ยไฟระยะใบอ่อนเริ่มระบาด',
-        chemical: 'สไปนีโทแรม (IRAC กลุ่ม 5) + สารจับใบ',
-        intervalDays: 7,
-        nextDate: getOffsetDateISO(4),
-        note: 'พ่นช่วง 06:15 น. รอบหน้าสลับกลุ่มสาร'
-      }
-    ];
-
-    function formatThaiDate(isoStr) {
-      if (!isoStr) return '-';
-      const parts = isoStr.split('-');
-      if (parts.length !== 3) return isoStr;
-      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-      if (isNaN(d.getTime())) return isoStr;
-      return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
-    }
-
-    function getSelectedLeafStages() {
-      const checked = Array.from(document.querySelectorAll('input[name="leaf-stage-option"]:checked')).map(el => el.value);
-      return checked.length > 0 ? checked : ['young'];
-    }
-
-    function getSelectedPests() {
-      return Array.from(document.querySelectorAll('input[name="pest-option"]:checked')).map(el => el.value);
-    }
-
-    function getSelectedDiseases() {
-      return Array.from(document.querySelectorAll('input[name="disease-option"]:checked')).map(el => el.value);
-    }
-
-    function clearAllLookupSelections() {
-      document.querySelectorAll('input[name="leaf-stage-option"]').forEach(cb => { cb.checked = cb.value === 'young'; });
-      document.querySelectorAll('input[name="pest-option"]').forEach(cb => { cb.checked = false; });
-      document.querySelectorAll('input[name="disease-option"]').forEach(cb => { cb.checked = false; });
+    function setQuickSelection(leaves, pests, diseases) {
+      document.querySelectorAll('input[name="leaf_stage"]').forEach(cb => { cb.checked = leaves.includes(cb.value); });
+      document.querySelectorAll('input[name="pest_type"]').forEach(cb => { cb.checked = pests.includes(cb.value); });
+      document.querySelectorAll('input[name="disease_type"]').forEach(cb => { cb.checked = diseases.includes(cb.value); });
       renderRecommendation();
-      showToast('ล้างตัวเลือกเพลี้ยและโรคแล้ว (คงระยะใบอ่อนเริ่มต้น)', 'info');
     }
 
-    function syncMultiChoiceStyles() {
-      document.querySelectorAll('input[name="leaf-stage-option"]').forEach(cb => {
-        const label = cb.closest('label');
-        if (!label) return;
-        label.className = cb.checked
-          ? 'flex items-center gap-2.5 px-3 py-2 rounded-xl border border-durian-500 bg-durian-50 hover:border-durian-600 cursor-pointer transition text-xs sm:text-sm font-semibold text-durian-950'
-          : 'flex items-center gap-2.5 px-3 py-2 rounded-xl border border-gray-200 bg-white hover:border-durian-400 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800';
-      });
-
-      document.querySelectorAll('input[name="pest-option"]').forEach(cb => {
-        const label = cb.closest('label');
-        if (!label) return;
-        label.className = cb.checked
-          ? 'flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-amber-400 bg-amber-50 hover:border-amber-500 cursor-pointer transition text-xs sm:text-sm font-semibold text-amber-950'
-          : 'flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-gray-200 bg-white hover:border-amber-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800';
-      });
-
-      document.querySelectorAll('input[name="disease-option"]').forEach(cb => {
-        const label = cb.closest('label');
-        if (!label) return;
-        label.className = cb.checked
-          ? 'flex items-center gap-2.5 px-3 py-2 rounded-xl border border-sky-400 bg-sky-50 hover:border-sky-500 cursor-pointer transition text-xs sm:text-sm font-semibold text-sky-950'
-          : 'flex items-center gap-2.5 px-3 py-2 rounded-xl border border-gray-200 bg-white hover:border-sky-300 cursor-pointer transition text-xs sm:text-sm font-medium text-gray-800';
-      });
+    function applyDemoPreset() {
+      setQuickSelection(['young'], ['thrips'], []);
     }
 
-    function getShortestIntervalDays(leafKeys) {
-      const intervals = leafKeys.map(k => (LEAF_STAGES[k] ? LEAF_STAGES[k].defaultIntervalDays : 7));
-      return Math.min(...intervals);
-    }
-
-    function doesInsecticideCoverPest(encItem, pestId) {
-      const encText = `${encItem.name} ${encItem.targets} ${encItem.actionType} ${encItem.highlight}`;
-      if (pestId === 'thrips') return encText.includes('เพลี้ยไฟ');
-      if (pestId === 'psyllid') return encText.includes('เพลี้ยไก่แจ้');
-      if (pestId === 'mealybug') return encText.includes('เพลี้ยแป้ง');
-      if (pestId === 'scale') return encText.includes('เพลี้ยหอย');
-      if (pestId === 'aphid') return encText.includes('เพลี้ยอ่อน');
-      if (pestId === 'leafhopper') return encText.includes('เพลี้ยจักจั่น');
-      if (pestId === 'spider_mite') return encText.includes('ไรแดง') || encText.includes('ไรแมงมุม') || encText.includes('ไรศัตรูพืช');
-      if (pestId === 'caterpillar') return encText.includes('หนอน');
-      if (pestId === 'beetle_borer') return encText.includes('ด้วง');
-      if (pestId === 'true_bug') return encText.includes('มวน') || encText.includes('แมลงปากดูด');
-      return false;
+    function clearLookup() {
+      setQuickSelection([], [], []);
+      showStatusToast('ล้างตัวเลือกแล้ว');
     }
 
     function renderRecommendation() {
-      syncMultiChoiceStyles();
+      const leaves = getChecked('leaf_stage');
+      const pests = getChecked('pest_type');
+      const diseases = getChecked('disease_type');
 
-      const leafKeys = getSelectedLeafStages();
-      const pestKeys = getSelectedPests();
-      const diseaseKeys = getSelectedDiseases();
+      const leafBadge = document.getElementById('badge-leaf-count');
+      const pestBadge = document.getElementById('badge-pest-count');
+      const diseaseBadge = document.getElementById('badge-disease-count');
+      if (leafBadge) leafBadge.textContent = `${leaves.length} ระยะ`;
+      if (pestBadge) pestBadge.textContent = `${pests.length} ชนิด`;
+      if (diseaseBadge) diseaseBadge.textContent = `${diseases.length} โรค`;
 
-      const leafCountEl = document.getElementById('selected-leaf-count');
-      const pestCountEl = document.getElementById('selected-pest-count');
-      const diseaseCountEl = document.getElementById('selected-disease-count');
-      if (leafCountEl) leafCountEl.textContent = `${leafKeys.length} ระยะ`;
-      if (pestCountEl) pestCountEl.textContent = `${pestKeys.length} ชนิด`;
-      if (diseaseCountEl) diseaseCountEl.textContent = `${diseaseKeys.length} โรค`;
+      const out = document.getElementById('recommendation-output');
+      if (!out) return;
 
-      const selectedLeaves = leafKeys.map(k => LEAF_STAGES[k]).filter(Boolean);
-      const primaryLeaf = selectedLeaves[0] || LEAF_STAGES.young;
-      const selectedPests = pestKeys.map(k => PEST_DATA[k]).filter(Boolean);
-      const selectedDiseases = diseaseKeys.map(k => DISEASE_DATA[k]).filter(Boolean);
-
-      selectNutritionStage(primaryLeaf.id);
-
-      const hintEl = document.getElementById('leaf-stage-hint');
-      if (hintEl) {
-        const shortest = getShortestIntervalDays(leafKeys);
-        hintEl.textContent = selectedLeaves.length === 1
-          ? primaryLeaf.hint
-          : `เลือกหลายระยะ (${selectedLeaves.map(l => l.label).join(', ')}) — ยึดรอบพ่นถี่สุดที่ ${shortest} วัน`;
-      }
-
-      const combinedChemicals = [];
-      const seenChemKeys = new Set();
-
-      // เมื่อเลือกเพลี้ยตั้งแต่ 2 ตัวขึ้นไป ให้หายาที่จัดการได้ครบทุกตัวที่เลือกในตัวเดียวก่อน
-      if (selectedPests.length >= 2) {
-        INSECTICIDE_ENCYCLOPEDIA.forEach(encItem => {
-          const coversAll = selectedPests.every(p => doesInsecticideCoverPest(encItem, p.id));
-          if (coversAll) {
-            const uniqueKey = `allpest:${encItem.name}|${encItem.group}`;
-            if (!seenChemKeys.has(uniqueKey)) {
-              seenChemKeys.add(uniqueKey);
-              combinedChemicals.push({
-                name: encItem.name,
-                group: encItem.group,
-                role: `${encItem.actionType} — ครอบคลุม: ${encItem.targets}`,
-                note: encItem.highlight,
-                source: `คุมได้ครบทั้ง ${selectedPests.length} ตัว (${selectedPests.map(p => p.label).join(' + ')})`,
-                sourceType: 'combo_all',
-                isDual: Array.isArray(encItem.targetTags) && encItem.targetTags.includes('dual_combo')
-              });
-            }
-          }
-        });
-      }
-
-      selectedPests.forEach(p => {
-        p.chemicals.forEach(item => {
-          const uniqueKey = `pest:${item.name}|${item.group}|${p.label}`;
-          if (!seenChemKeys.has(uniqueKey)) {
-            seenChemKeys.add(uniqueKey);
-            combinedChemicals.push({ ...item, source: `สำหรับแมลง: ${p.label}`, sourceType: 'pest' });
-          }
-        });
-      });
-
-      selectedDiseases.forEach(d => {
-        d.chemicals.forEach(item => {
-          const uniqueKey = `disease:${item.name}|${item.group}|${d.label}`;
-          if (!seenChemKeys.has(uniqueKey)) {
-            seenChemKeys.add(uniqueKey);
-            combinedChemicals.push({ ...item, source: `สำหรับโรค: ${d.label}`, sourceType: 'disease' });
-          }
-        });
-      });
-
-      const hasPest = selectedPests.length > 0;
-      const hasDisease = selectedDiseases.length > 0;
-      const hasMultipleTargets = (selectedPests.length + selectedDiseases.length) >= 2;
-      const shortestDays = getShortestIntervalDays(leafKeys);
-      const card = document.getElementById('recommendation-card');
-      if (!card) return;
-
-      let chemicalsHTML = '';
-      if (combinedChemicals.length === 0) {
-        chemicalsHTML = `
-          <div class="rounded-xl bg-durian-50 border border-durian-200 p-4 text-sm text-durian-950">
-            <p class="font-bold">ยังไม่พบเพลี้ยหรือโรคที่ติ๊กเลือก (${escapeHTML(selectedLeaves.map(l => l.label).join(' + '))})</p>
-            <p class="text-xs sm:text-sm text-durian-800 mt-1">
-              แนะนำให้เฝ้าระวังตามรอบของระยะที่เลือก (ถี่สุดทุก <strong>${shortestDays} วัน</strong>) และเน้นบำรุงทางใบตามระยะ
-            </p>
-          </div>
-        `;
-      } else {
-        const allInOneItems = combinedChemicals.filter(c => c.sourceType === 'combo_all');
-        const individualItems = combinedChemicals.filter(c => c.sourceType !== 'combo_all');
-
-        const allInOneSection = selectedPests.length >= 2 ? `
-          <div class="rounded-xl border-2 border-emerald-400 bg-emerald-50/80 p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wide text-emerald-800">⚡ ตัวเลือกจบในตัวเดียว / สูตรผสม 2 ตัวบวก สำหรับเพลี้ยที่เลือกพร้อมกัน</span>
-                <h5 class="text-sm sm:text-base font-bold text-emerald-950 mt-0.5">
-                  ยาที่คุมเพลี้ยที่เลือกได้หลายตัว (${escapeHTML(selectedPests.map(p => p.label).join(' + '))})
-                </h5>
-              </div>
-              <span class="text-[11px] font-bold bg-emerald-700 text-white px-2.5 py-1 rounded-full">
-                พบ ${allInOneItems.length} รายการ
-              </span>
-            </div>
-            ${allInOneItems.length > 0 ? `
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                ${allInOneItems.map(chem => `
-                  <div class="rounded-xl border border-emerald-300 bg-white p-3.5 shadow-2xs flex flex-col justify-between gap-2">
-                    <div>
-                      <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border bg-emerald-100 text-emerald-950 border-emerald-300">
-                          ${escapeHTML(chem.source)}
-                        </span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-durian-900 text-white">
-                          ${escapeHTML(chem.group)}
-                        </span>
-                      </div>
-                      <h4 class="text-sm sm:text-base font-bold text-gray-900 flex flex-wrap items-center gap-1.5">
-                        <span>${escapeHTML(chem.name)}</span>
-                        ${chem.isDual ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 border border-purple-200">2 ตัวบวก</span>` : ''}
-                      </h4>
-                      <p class="text-xs sm:text-sm text-gray-700 mt-1 leading-relaxed">${escapeHTML(chem.role)}</p>
-                    </div>
-                    <p class="text-xs text-emerald-950 bg-emerald-50/70 border border-emerald-200/80 rounded-lg px-2.5 py-1.5 leading-relaxed">
-                      ${escapeHTML(chem.note)}
-                    </p>
-                  </div>
-                `).join('')}
-              </div>
-            ` : `
-              <p class="text-xs sm:text-sm text-emerald-900 bg-white/80 rounded-xl border border-emerald-200 p-3">
-                เพลี้ยชุดที่เลือกมีลักษณะต่างกันมากจนไม่มีตัวยาเดียวที่ครอบคลุมได้ครบถ้วนในฉลากเดียว สามารถดูรายการแยกด้านล่างหรือดูหมวด "ยาสูตรผสม 2 ตัวบวก" ในคลังตัวยาเพิ่มเติมได้ครับ
-              </p>
-            `}
-          </div>
-        ` : '';
-
-        chemicalsHTML = `
-          <div class="space-y-4">
-            ${allInOneSection}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              ${individualItems.map(chem => {
-                const badgeColor = chem.sourceType === 'pest'
-                  ? 'bg-amber-100 text-amber-900 border-amber-200'
-                  : 'bg-sky-100 text-sky-900 border-sky-200';
-                return `
-                  <div class="rounded-xl border border-gray-200 bg-gray-50/70 hover:bg-white p-3.5 transition flex flex-col justify-between gap-2">
-                    <div>
-                      <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${badgeColor}">${escapeHTML(chem.source)}</span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-durian-900 text-white">${escapeHTML(chem.group)}</span>
-                      </div>
-                      <h4 class="text-sm sm:text-base font-bold text-gray-900">${escapeHTML(chem.name)}</h4>
-                      <p class="text-xs sm:text-sm text-gray-700 mt-1 leading-relaxed">${escapeHTML(chem.role)}</p>
-                    </div>
-                    <p class="text-xs text-gray-600 bg-white border border-gray-200/80 rounded-lg px-2.5 py-1.5">💡 ${escapeHTML(chem.note)}</p>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      const mixWarningHTML = hasMultipleTargets ? `
-        <div class="rounded-xl bg-rose-50 border border-rose-300 p-3.5 text-xs sm:text-sm text-rose-950 flex items-start gap-2.5">
-          <span class="text-lg shrink-0">🧪</span>
-          <div>
-            <p class="font-bold">ข้อควรระวังเมื่อเลือกหลายศัตรูพืช/หลายโรคพร้อมกัน (${selectedPests.length + selectedDiseases.length} รายการ):</p>
-            <p class="mt-0.5 leading-relaxed">
-              ไม่ควรผสมสารหลายชนิดลงในถังเดียวกันโดยพลการ ควรดู <a href="#mixing-section" class="underline font-bold">ตารางลำดับการผสมยา</a> และตรวจสอบความเข้ากันได้บนฉลากก่อนเสมอ
-            </p>
-          </div>
-        </div>
-      ` : '';
-
-      const pestCardsHTML = selectedPests.map(p => `
-        <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3.5 text-xs sm:text-sm space-y-1.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-amber-950">🐛 อาการและผลกระทบ (${escapeHTML(p.label)})</span>
-            <span class="text-[11px] font-semibold bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded-full">${escapeHTML(p.category)}</span>
-          </div>
-          <p class="text-amber-900 leading-relaxed">${escapeHTML(p.summary)}</p>
-          <p class="text-xs text-amber-800 font-medium">แนวทางพ่น: ${escapeHTML(p.notes)}</p>
-        </div>
-      `).join('');
-
-      const diseaseCardsHTML = selectedDiseases.map(d => `
-        <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-3.5 text-xs sm:text-sm space-y-1.5">
-          <div class="font-bold text-sky-950">🍄 อาการและผลกระทบ (${escapeHTML(d.label)})</div>
-          <p class="text-sky-900 leading-relaxed">${escapeHTML(d.summary)}</p>
-          <p class="text-xs text-sky-800 font-medium">แนวทางพ่น: ${escapeHTML(d.notes)}</p>
-        </div>
-      `).join('');
-
-      const leafSummaryText = selectedLeaves.map(l => `${l.icon} ${l.label}`).join(' + ');
-      const pestSummaryText = hasPest ? selectedPests.map(p => p.label).join(', ') : 'ไม่พบเพลี้ย/แมลง';
-      const diseaseSummaryText = hasDisease ? selectedDiseases.map(d => d.label).join(', ') : 'ไม่พบโรคพืช';
-
-      card.innerHTML = `
-        <div class="bg-gradient-to-r from-durian-50 via-emerald-50/70 to-amber-50/60 px-4 sm:px-6 py-4 border-b border-durian-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-wide text-durian-700">คำแนะนำสูตรพ่นตามสถานการณ์ที่เลือก</div>
-            <h3 class="text-base sm:text-xl font-bold text-durian-950 mt-0.5 flex flex-wrap items-center gap-1.5">
-              <span>${escapeHTML(leafSummaryText)}</span>
-              <span class="text-gray-400 font-normal">+</span>
-              <span class="${hasPest ? 'text-amber-800' : 'text-gray-600'}">${escapeHTML(pestSummaryText)}</span>
-              <span class="text-gray-400 font-normal">+</span>
-              <span class="${hasDisease ? 'text-sky-800' : 'text-gray-600'}">${escapeHTML(diseaseSummaryText)}</span>
-            </h3>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
-            <span class="text-xs font-bold bg-durian-700 text-white px-3 py-1.5 rounded-full shadow-2xs">รอบพ่นแนะนำ: ทุก ${shortestDays} วัน</span>
-            <button type="button" onclick="useRecommendationInLog()" class="text-xs font-bold bg-white hover:bg-durian-100 text-durian-900 border border-durian-300 px-3 py-1.5 rounded-full transition">+ นำไปกรอกฟอร์มบันทึก</button>
-          </div>
-        </div>
-
-        <div class="p-4 sm:p-6 space-y-5">
-          ${(hasPest || hasDisease) ? `<div class="grid grid-cols-1 ${(hasPest && hasDisease) ? 'md:grid-cols-2' : 'md:grid-cols-1'} gap-3">${pestCardsHTML}${diseaseCardsHTML}</div>` : ''}
-
-          <div class="space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-1">
-              <h4 class="text-sm font-bold text-gray-900">🧪 แนวทางสารสำคัญและกลุ่มสารอ้างอิง (IRAC / FRAC)</h4>
-              <span class="text-[11px] text-gray-500">เลือกใช้ให้สอดคล้องกับฉลากและสลับกลุ่มสาร</span>
-            </div>
-            ${chemicalsHTML}
-          </div>
-
-          ${mixWarningHTML}
-
-          <div class="rounded-xl bg-stone-50 border border-stone-200 p-4 space-y-1.5 text-xs sm:text-sm text-gray-800">
-            <p class="font-bold text-stone-900">🛡️ ข้อควรระวังด้านความปลอดภัยและการป้องกันการดื้อยา</p>
-            ${selectedLeaves.map(l => `<p class="leading-relaxed"><strong class="text-durian-900">• ระยะ ${escapeHTML(l.label)}:</strong> ${escapeHTML(l.stageCaution)}</p>`).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function applyPreset(leafKeys, pestKeys, diseaseKeys) {
-      const leafSet = new Set(Array.isArray(leafKeys) ? leafKeys : [leafKeys]);
-      const pestSet = new Set(Array.isArray(pestKeys) ? pestKeys : []);
-      const diseaseSet = new Set(Array.isArray(diseaseKeys) ? diseaseKeys : []);
-
-      document.querySelectorAll('input[name="leaf-stage-option"]').forEach(cb => { cb.checked = leafSet.has(cb.value); });
-      document.querySelectorAll('input[name="pest-option"]').forEach(cb => { cb.checked = pestSet.has(cb.value); });
-      document.querySelectorAll('input[name="disease-option"]').forEach(cb => { cb.checked = diseaseSet.has(cb.value); });
-
-      renderRecommendation();
-    }
-
-    function useRecommendationInLog() {
-      const leafKeys = getSelectedLeafStages();
-      const pestKeys = getSelectedPests();
-      const diseaseKeys = getSelectedDiseases();
-      const primaryLeaf = LEAF_STAGES[leafKeys[0]] || LEAF_STAGES.young;
-      const selectedLeaves = leafKeys.map(k => LEAF_STAGES[k]).filter(Boolean);
-      const selectedPests = pestKeys.map(k => PEST_DATA[k]).filter(Boolean);
-      const selectedDiseases = diseaseKeys.map(k => DISEASE_DATA[k]).filter(Boolean);
-
-      document.getElementById('log-leaf-stage').value = primaryLeaf.id;
-      document.getElementById('log-interval-days').value = String(getShortestIntervalDays(leafKeys));
-
-      const findings = [];
-      if (selectedPests.length > 0) findings.push(`พบ${selectedPests.map(p => p.label).join(', ')}`);
-      if (selectedDiseases.length > 0) findings.push(`พบ${selectedDiseases.map(d => d.label).join(', ')}`);
-      document.getElementById('log-finding').value = findings.length > 0
-        ? `${findings.join(' / ')} (${selectedLeaves.map(l => l.label).join(' + ')})`
-        : `บำรุงและดูแลระยะ${selectedLeaves.map(l => l.label).join(' + ')}`;
-
-      const pickedChems = [];
-      selectedPests.forEach(p => { if (p.chemicals[0]) pickedChems.push(`${p.chemicals[0].name} (${p.chemicals[0].group})`); });
-      selectedDiseases.forEach(d => { if (d.chemicals[0]) pickedChems.push(`${d.chemicals[0].name} (${d.chemicals[0].group})`); });
-      if (pickedChems.length > 0) {
-        document.getElementById('log-chemical').value = pickedChems.join(' + ');
-      }
-
-      updateNextDatePreview();
-      document.getElementById('log-section').scrollIntoView({ behavior: 'smooth' });
-      showToast('นำข้อมูลสถานการณ์ที่เลือกไปกรอกในฟอร์มบันทึกแล้ว', 'success');
-    }
-
-    function setEncyclopediaCategory(category) {
-      activeEncyclopediaCategory = category;
-      renderEncyclopedia();
-    }
-
-    function setEncyclopediaTarget(targetKey) {
-      activeEncyclopediaTarget = targetKey;
-      renderEncyclopedia();
-    }
-
-    function updateEncyclopediaFilterUI() {
-      const catMap = {
-        all: document.getElementById('enc-cat-all'),
-        insecticide: document.getElementById('enc-cat-insecticide'),
-        fungicide: document.getElementById('enc-cat-fungicide')
-      };
-
-      Object.entries(catMap).forEach(([key, btn]) => {
-        if (!btn) return;
-        btn.className = key === activeEncyclopediaCategory
-          ? 'enc-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-durian-700 text-white border-durian-800 shadow-2xs transition'
-          : 'enc-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-white hover:bg-durian-50 text-gray-800 border-gray-200 transition';
-      });
-
-      document.querySelectorAll('.enc-target-btn').forEach(btn => {
-        const key = btn.getAttribute('data-enc-target');
-        btn.className = key === activeEncyclopediaTarget
-          ? 'enc-target-btn text-xs px-3 py-1.5 rounded-full border font-bold bg-emerald-700 text-white border-emerald-800 transition'
-          : 'enc-target-btn text-xs px-3 py-1.5 rounded-full border font-medium bg-gray-50 hover:bg-durian-50 text-gray-700 border-gray-200 transition';
-      });
-    }
-
-    function renderEncyclopediaCard(item, type) {
-      const isInsecticide = type === 'insecticide';
-      const isDual = Array.isArray(item.targetTags) && item.targetTags.includes('dual_combo');
-      const groupBadgeClass = isInsecticide ? 'bg-amber-900 text-amber-50' : 'bg-sky-900 text-sky-50';
-      const highlightBoxClass = isInsecticide
-        ? 'bg-amber-50/80 border-amber-200/90 text-amber-950'
-        : 'bg-sky-50/80 border-sky-200/90 text-sky-950';
-
-      return `
-        <article class="rounded-2xl border border-gray-200 bg-white hover:border-durian-300 shadow-2xs p-4 transition flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${groupBadgeClass}">${escapeHTML(item.group)}</span>
-              <span class="text-[11px] font-semibold text-gray-500">${isInsecticide ? 'แมลง / ไร' : 'โรคพืช / เชื้อรา'}</span>
-            </div>
-            <h4 class="text-sm sm:text-base font-bold text-gray-900 leading-snug flex flex-wrap items-center gap-1.5">
-              <span>${escapeHTML(item.name)}</span>
-              ${isDual ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 border border-purple-200">2 ตัวบวก</span>` : ''}
-            </h4>
-            <p class="text-xs text-gray-700 leading-relaxed"><strong class="text-gray-900">กลไก/การออกฤทธิ์:</strong> ${escapeHTML(item.actionType)}</p>
-            <p class="text-xs text-gray-700 leading-relaxed"><strong class="text-gray-900">เป้าหมายหลัก:</strong> ${escapeHTML(item.targets)}</p>
-          </div>
-          <div class="rounded-xl border p-2.5 text-xs leading-relaxed ${highlightBoxClass}">${escapeHTML(item.highlight)}</div>
-        </article>
-      `;
-    }
-
-    function renderEncyclopedia() {
-      updateEncyclopediaFilterUI();
-
-      const searchInput = document.getElementById('encyclopedia-search');
-      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
-      const container = document.getElementById('encyclopedia-results');
-      const countBadge = document.getElementById('encyclopedia-count-badge');
-      if (!container) return;
-
-      const matchesFilter = (item) => {
-        const targetMatch = activeEncyclopediaTarget === 'all' ||
-          (Array.isArray(item.targetTags) && item.targetTags.includes(activeEncyclopediaTarget));
-        if (!targetMatch) return false;
-        if (!query) return true;
-        const haystack = `${item.name} ${item.group} ${item.actionType} ${item.targets} ${item.highlight}`.toLowerCase();
-        return haystack.includes(query);
-      };
-
-      const filteredInsecticides = activeEncyclopediaCategory === 'fungicide'
-        ? []
-        : INSECTICIDE_ENCYCLOPEDIA.filter(matchesFilter);
-
-      const filteredFungicides = activeEncyclopediaCategory === 'insecticide'
-        ? []
-        : FUNGICIDE_ENCYCLOPEDIA.filter(matchesFilter);
-
-      const totalCount = filteredInsecticides.length + filteredFungicides.length;
-      if (countBadge) countBadge.textContent = `${totalCount} รายการ`;
-
-      if (totalCount === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-600 text-sm">
-            <p class="text-2xl mb-2">🔎</p>
-            <p class="font-bold text-gray-800">ไม่พบตัวยาที่ตรงกับคำค้นหาหรือตัวกรองที่เลือก</p>
-            <button type="button" onclick="resetEncyclopediaFilters()" class="mt-3 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-durian-100 hover:bg-durian-200 text-durian-900 transition">แสดงตัวยาทั้งหมดอีกครั้ง</button>
-          </div>
-        `;
+      if (leaves.length === 0 && pests.length === 0 && diseases.length === 0) {
+        out.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">เลือกหัวข้อด้านบนเพื่อดูคำแนะนำตัวยาและรอบพ่น</div>`;
         return;
       }
 
-      let html = '';
-      if (filteredInsecticides.length > 0) {
-        html += `
-          <div class="space-y-3">
-            <div class="flex items-center justify-between border-b border-amber-200/80 pb-2">
-              <h3 class="text-base sm:text-lg font-bold text-amber-950 flex items-center gap-2">
-                <span>🐛</span> กลุ่มยากำจัดแมลงและไรศัตรูพืช (${filteredInsecticides.length} รายการ)
-              </h3>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              ${filteredInsecticides.map(item => renderEncyclopediaCard(item, 'insecticide')).join('')}
-            </div>
-          </div>
-        `;
+      const combinedMatches = pests.length >= 2
+        ? ENCYCLOPEDIA_ITEMS.filter(item => Array.isArray(item.pests) && pests.every(p => item.pests.includes(p)))
+        : [];
+
+      let html = `<div class="p-5 sm:p-6 space-y-5">`;
+
+      if (leaves.length > 0) {
+        html += `<div class="rounded-2xl bg-durian-50 border border-durian-200 p-4 space-y-1">
+          <div class="text-xs sm:text-sm font-bold text-durian-950">🌿 ระยะใบและรอบพ่นแนะนำ</div>
+          ${leaves.map(l => `<p class="text-xs sm:text-sm text-slate-700"><strong>${esc(LEAF_INFO[l].label)} (${esc(LEAF_INFO[l].cycle)}):</strong> ${esc(LEAF_INFO[l].note)}</p>`).join('')}
+        </div>`;
       }
 
-      if (filteredFungicides.length > 0) {
-        html += `
-          <div class="space-y-3">
-            <div class="flex items-center justify-between border-b border-sky-200/80 pb-2">
-              <h3 class="text-base sm:text-lg font-bold text-sky-950 flex items-center gap-2">
-                <span>🍄</span> กลุ่มยาป้องกันและกำจัดโรคพืช / เชื้อรา (${filteredFungicides.length} รายการ)
-              </h3>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              ${filteredFungicides.map(item => renderEncyclopediaCard(item, 'fungicide')).join('')}
-            </div>
-          </div>
-        `;
+      if (pests.length >= 2) {
+        html += `<div class="rounded-2xl bg-purple-50 border border-purple-200 p-4 space-y-2.5">
+          <div class="text-xs sm:text-sm font-bold text-purple-950">⚡ ตัวยา / สูตร 2 ตัวบวก ที่คุมได้พร้อมกันทั้ง ${pests.length} ชนิดในขวดเดียว</div>
+          ${combinedMatches.length > 0
+            ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${combinedMatches.map(m => `
+                <div class="bg-white rounded-xl border border-purple-200 p-3 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-xs sm:text-sm text-slate-900">${esc(m.name)}</span>
+                    <span class="text-[11px] font-bold bg-purple-100 text-purple-900 px-2 py-0.5 rounded-full shrink-0">${esc(m.group)}</span>
+                  </div>
+                  <p class="text-xs text-slate-600">${esc(m.desc)}</p>
+                </div>
+              `).join('')}</div>`
+            : `<p class="text-xs text-purple-900">กลุ่มศัตรูพืชที่เลือกอยู่คนละกลไก แนะนำดูรายการแยกด้านล่างหรือสูตร 2 ตัวบวกในแท็บคลังยา</p>`
+          }
+        </div>`;
       }
 
-      container.innerHTML = html;
+      if (pests.length > 0) {
+        html += `<div class="space-y-3"><h3 class="text-sm font-bold text-amber-950">🐛 ตัวยาตามเพลี้ย/แมลงที่เลือก</h3>`;
+        pests.forEach(p => {
+          const item = PEST_ITEMS[p] || EXTRA_PESTS[p];
+          if (!item) return;
+          html += `<div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-slate-900">${esc(item.name)}</span>
+              <span class="text-xs text-slate-500">${esc(item.where)}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.chemicals.map(c => `
+                <div class="bg-white rounded-xl border border-slate-200/80 p-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-800">${esc(c.name)}</span>
+                    <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">${esc(c.group)}</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">${esc(c.detail)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+        });
+        html += `</div>`;
+      }
+
+      if (diseases.length > 0) {
+        html += `<div class="space-y-3"><h3 class="text-sm font-bold text-sky-950">🦠 ตัวยาตามโรคพืชที่เลือก</h3>`;
+        diseases.forEach(d => {
+          const item = DISEASE_ITEMS[d];
+          if (!item) return;
+          html += `<div class="rounded-2xl border border-sky-200/80 bg-sky-50/40 p-4 space-y-2">
+            <div class="font-bold text-sm text-slate-900">${esc(item.name)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.chemicals.map(c => `
+                <div class="bg-white rounded-xl border border-sky-200/70 p-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-800">${esc(c.name)}</span>
+                    <span class="text-[11px] font-bold bg-sky-100 text-sky-900 px-2 py-0.5 rounded-full">${esc(c.group)}</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">${esc(c.detail)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+        });
+        html += `</div>`;
+      }
+
+      html += `<div class="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-950">
+        <strong>ข้อควรระวัง:</strong> หมุนเวียนกลุ่มสารทุกครั้งที่พ่นซ้ำ หากใช้สูตร 2 ตัวบวกให้นับรวมทั้ง 2 กลุ่มสาร และตรวจฉลากก่อนพ่นเสมอ
+      </div></div>`;
+      out.innerHTML = html;
     }
 
-    function resetEncyclopediaFilters() {
-      activeEncyclopediaCategory = 'all';
-      activeEncyclopediaTarget = 'all';
-      const input = document.getElementById('encyclopedia-search');
-      if (input) input.value = '';
-      renderEncyclopedia();
+    function loadCustomPestPhotos() {
+      try {
+        const raw = localStorage.getItem(PEST_PHOTO_KEY);
+        customPestPhotos = raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        customPestPhotos = {};
+      }
+    }
+
+    function handlePestPhotoFiles(files) {
+      if (!files || files.length === 0) return;
+      const pestKeys = ['thrips', 'psyllid', 'scale', 'aphid', 'leafhopper', 'spider_mite'];
+      const selected = Array.from(files).slice(0, pestKeys.length);
+      let processed = 0;
+
+      selected.forEach((file, idx) => {
+        const key = pestKeys[idx];
+        const reader = new FileReader();
+        reader.onload = ev => {
+          if (typeof ev.target?.result === 'string') {
+            customPestPhotos[key] = ev.target.result;
+          }
+          processed++;
+          if (processed === selected.length) {
+            try {
+              localStorage.setItem(PEST_PHOTO_KEY, JSON.stringify(customPestPhotos));
+            } catch (e) {
+              // ข้ามหากหน่วยความจำเต็ม
+            }
+            renderPestCards();
+            showStatusToast(`อัปเดตรูปแมลงแล้ว ${selected.length} รูป`);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function resetPestPhotos() {
+      customPestPhotos = {};
+      try {
+        localStorage.removeItem(PEST_PHOTO_KEY);
+      } catch (e) {
+        // ข้ามหากเข้าถึง storage ไม่ได้
+      }
+      renderPestCards();
+      showStatusToast('กลับไปใช้รูปตั้งต้น 1–6 แล้ว');
+    }
+
+    function renderPestCards() {
+      const grid = document.getElementById('pest-cards-grid');
+      if (!grid) return;
+
+      const entries = Object.entries(PEST_ITEMS).sort((a, b) => (a[1].orderNo || 99) - (b[1].orderNo || 99));
+      grid.innerHTML = entries.map(([key, item]) => {
+        const imgSrc = customPestPhotos[key] || item.photoUrl || '';
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200/90 shadow-2xs overflow-hidden flex flex-col">
+            <div class="relative h-44 bg-slate-100 overflow-hidden">
+              ${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(item.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />` : ''}
+              <div class="${imgSrc ? 'hidden' : ''} w-full h-full">${item.svg}</div>
+              <span class="absolute top-3 left-3 text-[11px] font-bold bg-amber-100/95 text-amber-950 px-2.5 py-1 rounded-full shadow-xs">
+                ${esc(item.badge)}
+              </span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div class="space-y-1.5 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-base font-bold text-slate-900">${esc(item.name)}</h3>
+                  <span class="text-[11px] text-slate-500">${esc(item.size)}</span>
+                </div>
+                <p class="text-slate-700"><strong>ลักษณะ:</strong> ${esc(item.trait)}</p>
+                <p class="text-slate-700"><strong>อาการบนใบ:</strong> ${esc(item.damage)}</p>
+                <p class="text-slate-700"><strong>จุดที่พบ:</strong> ${esc(item.where)}</p>
+              </div>
+              <button type="button" onclick="pickPestToLookup('${esc(key)}')" class="w-full py-2.5 rounded-xl bg-durian-700 hover:bg-durian-800 text-white text-xs font-bold transition">
+                + เลือก${esc(item.name)}ไปหาสูตรพ่นยา
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function pickPestToLookup(pestKey) {
+      const cb = document.querySelector(`input[name="pest_type"][value="${pestKey}"]`);
+      if (cb) cb.checked = true;
+      renderRecommendation();
+      setActiveTab('lookup');
+      showStatusToast(`เลือก "${PEST_ITEMS[pestKey]?.name || pestKey}" แล้ว`);
+    }
+
+    function renderNutrition(stageKey) {
+      const validKey = NUTRITION_ITEMS[stageKey] ? stageKey : 'bud_break';
+      const info = NUTRITION_ITEMS[validKey];
+
+      document.querySelectorAll('.nutri-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-nutri-stage') === validKey;
+        btn.className = isActive
+          ? 'nutri-btn text-xs px-3.5 py-1.5 rounded-xl font-bold bg-durian-700 text-white shadow-xs transition'
+          : 'nutri-btn text-xs px-3.5 py-1.5 rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-durian-50 hover:border-durian-200 transition';
+      });
+
+      const out = document.getElementById('nutrition-output');
+      if (!out) return;
+      out.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">${esc(info.title)}</h3>
+              <span class="text-[11px] font-semibold bg-durian-100 text-durian-900 px-2.5 py-0.5 rounded-full">${esc(info.badge)}</span>
+            </div>
+          </div>
+          <span class="self-start sm:self-auto text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full">
+            รอบพ่น: ${esc(info.cycle)}
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-durian-50/70 border border-durian-200/80 space-y-2">
+            <div class="font-bold text-durian-950 flex items-center gap-1.5">
+              <span>🌿</span>
+              <span>ธาตุอาหารทางใบ &amp; สูตรปุ๋ย</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed">${esc(info.main)}</p>
+            <div class="pt-2 border-t border-durian-200/70 text-xs text-durian-950 font-medium leading-relaxed">
+              ${esc(info.fertilizerFormulas)}
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200/80 space-y-1.5">
+            <div class="font-bold text-teal-950 flex items-center gap-1.5">
+              <span>🧪</span>
+              <span>สารเสริมชีวภาพ</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed">${esc(info.bio)}</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+          <strong>⚠️ ข้อควรระวัง:</strong> ${esc(info.warn)}
+        </div>
+      `;
+    }
+
+    function setEncTypeFilter(type) {
+      encTypeFilter = type;
+      document.querySelectorAll('.enc-type-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-enc-type') === type;
+        if (isActive) {
+          const activeColor = type === 'fungicide'
+            ? 'bg-sky-700 text-white'
+            : type === 'insect'
+              ? 'bg-amber-700 text-white'
+              : 'bg-durian-700 text-white';
+          btn.className = `enc-type-btn text-xs px-3.5 py-1.5 rounded-xl font-bold ${activeColor} shadow-xs transition`;
+        } else {
+          btn.className = 'enc-type-btn text-xs px-3.5 py-1.5 rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition';
+        }
+      });
+      renderEncyclopediaList();
+    }
+
+    function toggleDualOnlyFilter() {
+      showDualOnly = !showDualOnly;
+      const btn = document.getElementById('btn-dual-filter');
+      if (btn) {
+        btn.className = showDualOnly
+          ? 'self-start sm:self-auto text-xs font-bold px-3.5 py-2 rounded-xl bg-purple-700 text-white transition'
+          : 'self-start sm:self-auto text-xs font-bold px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-950 border border-purple-200 transition';
+      }
+      renderEncyclopediaList();
+    }
+
+    function renderEncyclopediaList() {
+      const out = document.getElementById('enc-output');
+      const q = (document.getElementById('enc-search-input')?.value || '').trim().toLowerCase();
+      if (!out) return;
+
+      const list = ENCYCLOPEDIA_ITEMS.filter(item => {
+        const itemCategory = item.category || (String(item.group || '').startsWith('FRAC') ? 'fungicide' : 'insect');
+        if (encTypeFilter !== 'all' && itemCategory !== encTypeFilter) return false;
+        if (showDualOnly && !item.dual) return false;
+        if (!q) return true;
+        return `${item.name} ${item.group} ${item.kind} ${item.desc}`.toLowerCase().includes(q);
+      });
+
+      if (list.length === 0) {
+        out.innerHTML = `<div class="md:col-span-2 bg-white rounded-3xl border border-slate-200 p-6 text-center text-sm text-slate-500">ไม่พบตัวยาที่ตรงกับคำค้นหา</div>`;
+        return;
+      }
+
+      out.innerHTML = list.map(item => {
+        const itemCategory = item.category || (String(item.group || '').startsWith('FRAC') ? 'fungicide' : 'insect');
+        const typeBadge = itemCategory === 'fungicide'
+          ? '<span class="text-[11px] font-semibold bg-sky-50 text-sky-800 border border-sky-200/80 px-2 py-0.5 rounded-full">🦠 ยาเชื้อรา</span>'
+          : '<span class="text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/80 px-2 py-0.5 rounded-full">🐛 ยาแมลง / ไร</span>';
+        return `
+        <article class="bg-white rounded-3xl border ${item.dual ? 'border-purple-200' : 'border-slate-200/90'} shadow-2xs p-4 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900">${esc(item.name)}</h3>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${item.dual ? 'bg-purple-100 text-purple-950' : itemCategory === 'fungicide' ? 'bg-sky-100 text-sky-950' : 'bg-durian-100 text-durian-950'}">${esc(item.group)}</span>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${typeBadge}
+            ${item.dual ? '<span class="text-[11px] font-semibold bg-purple-50 text-purple-800 border border-purple-200/80 px-2 py-0.5 rounded-full">⚡ 2 ตัวบวก</span>' : ''}
+          </div>
+          <p class="text-xs text-slate-600">${esc(item.desc)}</p>
+        </article>
+      `;
+      }).join('');
+    }
+
+    function updateNextPreview() {
+      const dStr = document.getElementById('f-date')?.value;
+      const days = parseInt(document.getElementById('f-days')?.value || '7', 10);
+      const preview = document.getElementById('f-next-preview');
+      if (!dStr || !preview) return;
+      const dt = new Date(`${dStr}T00:00:00`);
+      if (Number.isNaN(dt.getTime())) return;
+      dt.setDate(dt.getDate() + days);
+      preview.textContent = dt.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
     }
 
     function loadLogs() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_LOGS));
-          return [...DEFAULT_LOGS];
-        }
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (err) {
-        console.error('Error loading spray logs:', err);
+        const raw = localStorage.getItem(LOG_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
         return [];
       }
     }
 
     function saveLogs(logs) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
-      } catch (err) {
-        console.error('Error saving spray logs:', err);
-      }
-    }
-
-    function calculateNextDate(dateStr, intervalDays) {
-      const days = parseInt(intervalDays, 10) || 7;
-      if (!dateStr) return '';
-      const parts = dateStr.split('-');
-      if (parts.length !== 3) return '';
-      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-      if (isNaN(d.getTime())) return '';
-      d.setDate(d.getDate() + days);
-      return formatDateISO(d);
-    }
-
-    function updateNextDatePreview() {
-      const dateVal = document.getElementById('log-date').value;
-      const intervalVal = document.getElementById('log-interval-days').value;
-      const nextISO = calculateNextDate(dateVal, intervalVal);
-      document.getElementById('next-spray-preview').textContent = nextISO ? `${formatThaiDate(nextISO)} (+${intervalVal} วัน)` : '-';
-    }
-
-    function applyRasterAppIconsFromSVG() {
-      try {
-        const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
-          <defs>
-            <linearGradient id="gLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#67c651" />
-              <stop offset="100%" stop-color="#296e1c" />
-            </linearGradient>
-            <linearGradient id="gBug" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fbbf24" />
-              <stop offset="100%" stop-color="#d97706" />
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="16" fill="#1f4919" />
-          <path d="M11 47 C13 22, 34 10, 54 11 C52 31, 39 51, 15 52 Z" fill="url(#gLeaf)" stroke="#e4f6df" stroke-width="2" />
-          <path d="M13 49 Q33 32 52 13" fill="none" stroke="#e4f6df" stroke-width="2.2" stroke-linecap="round" />
-          <path d="M25 39 L21 28 M33 32 L30 20 M41 25 L40 15 M27 38 L39 41 M35 31 L46 33" fill="none" stroke="#c7ecbe" stroke-width="1.6" stroke-linecap="round" />
-          <path d="M32 33 L26 24 M37 35 L45 28 M36 39 L44 44 M31 39 L23 45" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round" />
-          <ellipse cx="34" cy="36" rx="6.8" ry="4.6" transform="rotate(-25 34 36)" fill="url(#gBug)" stroke="#451a03" stroke-width="1.5" />
-          <circle cx="39.5" cy="33" r="3.3" fill="#78350f" stroke="#451a03" stroke-width="1.3" />
-          <path d="M41.5 30.8 L47 25.5 M42.5 33 L49 32" fill="none" stroke="#fef3c7" stroke-width="1.5" stroke-linecap="round" />
-        </svg>`;
-        const canvas = document.createElement('canvas');
-        canvas.width = 512;
-        canvas.height = 512;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        const img = new Image();
-        img.onload = function () {
-          try {
-            ctx.clearRect(0, 0, 512, 512);
-            ctx.drawImage(img, 0, 0, 512, 512);
-            const pngUrl = canvas.toDataURL('image/png');
-            const icon192 = document.getElementById('dynamic-icon-192');
-            const icon512 = document.getElementById('dynamic-icon-512');
-            const appleLink = document.getElementById('dynamic-apple-touch-icon');
-            if (icon192) icon192.href = pngUrl;
-            if (icon512) icon512.href = pngUrl;
-            if (appleLink) appleLink.href = pngUrl;
-          } catch (canvasErr) {
-            console.warn('Could not convert SVG icon to PNG:', canvasErr);
-          }
-        };
-        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
-      } catch (err) {
-        console.warn('Icon initialization skipped:', err);
+        localStorage.setItem(LOG_STORAGE_KEY, JSON.stringify(logs));
+      } catch (e) {
+        showStatusToast('บันทึกข้อมูลไม่สำเร็จ');
       }
     }
 
     function renderLogs() {
+      const container = document.getElementById('log-list-container');
+      if (!container) return;
       const logs = loadLogs();
-      const sortedLogs = [...logs].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      const listContainer = document.getElementById('spray-log-list');
-      document.getElementById('log-count-badge').textContent = `${sortedLogs.length} รายการ`;
-
-      if (sortedLogs.length === 0) {
-        listContainer.innerHTML = `<div class="p-8 text-center text-gray-500 text-sm">ยังไม่มีบันทึกการพ่นจริงในระบบ</div>`;
+      if (logs.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-xs sm:text-sm text-slate-500">ยังไม่มีบันทึกการพ่นจริง กรอกข้อมูลทางซ้ายเพื่อเริ่มบันทึก</div>`;
         return;
       }
-
-      const todayISO = formatDateISO(new Date());
-      listContainer.innerHTML = sortedLogs.map(item => {
-        const stageInfo = LEAF_STAGES[item.leafStage] || { icon: '🌿', label: item.leafStage || 'ไม่ระบุระยะ' };
-        const nextISO = item.nextDate || calculateNextDate(item.date, item.intervalDays);
-
-        let statusBadge = '';
-        if (nextISO) {
-          if (nextISO < todayISO) {
-            statusBadge = `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">ครบ/เลยกำหนด (${formatThaiDate(nextISO)})</span>`;
-          } else if (nextISO === todayISO) {
-            statusBadge = `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">ถึงรอบวันนี้ (${formatThaiDate(nextISO)})</span>`;
-          } else {
-            statusBadge = `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-durian-100 text-durian-900 border border-durian-200">รอบถัดไป: ${formatThaiDate(nextISO)}</span>`;
-          }
-        }
-
-        return `
-          <article class="p-4 hover:bg-durian-50/30 transition space-y-2">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-sm font-bold text-gray-900">📅 ${escapeHTML(formatThaiDate(item.date))}</span>
-                  <span class="text-xs font-semibold bg-stone-100 text-stone-800 border border-stone-200 px-2.5 py-0.5 rounded-full">📍 ${escapeHTML(item.plot)}</span>
-                  <span class="text-xs font-semibold bg-durian-100 text-durian-900 px-2.5 py-0.5 rounded-full">${stageInfo.icon} ${escapeHTML(stageInfo.label)}</span>
-                </div>
-                <p class="text-xs sm:text-sm font-semibold text-durian-900">🧪 สาร/สูตร: <span class="font-bold">${escapeHTML(item.chemical)}</span></p>
-              </div>
-              <div class="flex items-center gap-2">
-                ${statusBadge}
-                <button type="button" onclick="deleteLog('${escapeHTML(item.id)}')" class="text-xs text-gray-400 hover:text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50 transition">ลบ</button>
-              </div>
-            </div>
-            ${item.finding ? `<p class="text-xs text-gray-700">🔎 พบ/เป้าหมาย: ${escapeHTML(item.finding)}</p>` : ''}
-            ${item.note ? `<p class="text-xs text-gray-600 bg-gray-50 border border-gray-100 rounded-lg px-3 py-1.5">📝 ${escapeHTML(item.note)}</p>` : ''}
-          </article>
-        `;
-      }).join('');
+      container.innerHTML = logs.map((item, idx) => `
+        <div class="p-4 flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-xs font-bold text-durian-900">${esc(item.date)} • ${esc(item.plot)}</div>
+            <div class="text-sm font-bold text-slate-900">${esc(item.chem)}</div>
+            <div class="text-xs text-slate-500">รอบถัดไป: ${esc(item.nextDate)} (+${esc(item.days)} วัน)</div>
+          </div>
+          <button type="button" onclick="removeLog(${idx})" class="text-xs text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg">ลบ</button>
+        </div>
+      `).join('');
     }
 
-    function handleAddLog(event) {
-      event.preventDefault();
-      const dateVal = document.getElementById('log-date').value;
-      const plotVal = document.getElementById('log-plot').value.trim();
-      const leafStageVal = document.getElementById('log-leaf-stage').value;
-      const findingVal = document.getElementById('log-finding').value.trim();
-      const chemicalVal = document.getElementById('log-chemical').value.trim();
-      const intervalVal = parseInt(document.getElementById('log-interval-days').value, 10) || 7;
-      const noteVal = document.getElementById('log-note').value.trim();
-
-      if (!dateVal || !plotVal || !chemicalVal) {
-        showToast('กรุณากรอก วันที่พ่น แปลง/โซน และสาร/สูตรที่ใช้ให้ครบถ้วน', 'warn');
-        return;
-      }
-
-      const newEntry = {
-        id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        date: dateVal,
-        plot: plotVal,
-        leafStage: leafStageVal,
-        finding: findingVal,
-        chemical: chemicalVal,
-        intervalDays: intervalVal,
-        nextDate: calculateNextDate(dateVal, intervalVal),
-        note: noteVal
-      };
-
+    function removeLog(index) {
       const logs = loadLogs();
-      logs.push(newEntry);
+      logs.splice(index, 1);
       saveLogs(logs);
       renderLogs();
-
-      document.getElementById('log-finding').value = '';
-      document.getElementById('log-chemical').value = '';
-      document.getElementById('log-note').value = '';
-      updateNextDatePreview();
-      showToast(`บันทึกเรียบร้อย (รอบถัดไป ~ ${formatThaiDate(newEntry.nextDate)})`, 'success');
+      showStatusToast('ลบรายการบันทึกแล้ว');
     }
 
-    function deleteLog(id) {
-      saveLogs(loadLogs().filter(item => item.id !== id));
-      renderLogs();
-      showToast('ลบรายการบันทึกเรียบร้อยแล้ว', 'info');
-    }
-
-    function clearAllLogs() {
-      saveLogs([]);
-      renderLogs();
-      showToast('ล้างประวัติการพ่นทั้งหมดแล้ว', 'info');
-    }
-
-    function exportLogsJSON() {
-      const logs = loadLogs();
-      const blob = new Blob([JSON.stringify({ app: 'คู่มือทุเรียน', exportedAt: new Date().toISOString(), logs }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `durian-spray-logs-${formatDateISO(new Date())}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('ส่งออกไฟล์ JSON สำเร็จแล้ว', 'success');
-    }
-
-    function importLogsJSON(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.logs) ? parsed.logs : null);
-          if (!incoming) {
-            showToast('รูปแบบไฟล์ JSON ไม่ถูกต้อง', 'warn');
-            return;
-          }
-          const existing = loadLogs();
-          const ids = new Set(existing.map(x => x.id));
-          let added = 0;
-          incoming.forEach(item => {
-            if (item && item.date && item.chemical) {
-              const id = item.id && !ids.has(item.id) ? item.id : `imp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-              ids.add(id);
-              existing.push({
-                id,
-                date: item.date,
-                plot: item.plot || 'ไม่ระบุแปลง',
-                leafStage: item.leafStage || 'young',
-                finding: item.finding || '',
-                chemical: item.chemical,
-                intervalDays: parseInt(item.intervalDays, 10) || 7,
-                nextDate: item.nextDate || calculateNextDate(item.date, item.intervalDays || 7),
-                note: item.note || ''
-              });
-              added++;
-            }
-          });
-          saveLogs(existing);
-          renderLogs();
-          showToast(`นำเข้าข้อมูลสำเร็จ ${added} รายการ`, 'success');
-        } catch (err) {
-          showToast('ไม่สามารถอ่านไฟล์ JSON ได้', 'warn');
-        } finally {
-          event.target.value = '';
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-      applyRasterAppIconsFromSVG();
-      applyPreset(['young'], ['thrips'], []);
-      selectNutritionStage('young');
-      renderEncyclopedia();
-
-      document.querySelectorAll('input[name="leaf-stage-option"], input[name="pest-option"], input[name="disease-option"]').forEach(cb => {
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('input[name="leaf_stage"], input[name="pest_type"], input[name="disease_type"]').forEach(cb => {
         cb.addEventListener('change', renderRecommendation);
       });
 
-      document.getElementById('btn-reset-demo').addEventListener('click', function () {
-        applyPreset(['young'], ['thrips'], []);
-        showToast('ตั้งค่ากลับเป็นตัวอย่าง: ใบอ่อน + เพลี้ยไฟ', 'info');
-      });
-
-      document.getElementById('log-date').value = getOffsetDateISO(0);
-      updateNextDatePreview();
-      document.getElementById('spray-log-form').addEventListener('submit', handleAddLog);
+      const dateInput = document.getElementById('f-date');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+      }
+      updateNextPreview();
+      loadCustomPestPhotos();
+      renderRecommendation();
+      renderPestCards();
+      renderNutrition('bud_break');
+      renderEncyclopediaList();
       renderLogs();
+
+      document.getElementById('log-form')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const date = document.getElementById('f-date').value;
+        const plot = document.getElementById('f-plot').value.trim();
+        const chem = document.getElementById('f-chem').value.trim();
+        const days = parseInt(document.getElementById('f-days').value || '7', 10);
+        if (!date || !plot || !chem) return;
+
+        const dt = new Date(`${date}T00:00:00`);
+        dt.setDate(dt.getDate() + days);
+        const nextDate = dt.toISOString().slice(0, 10);
+
+        const logs = [{ date, plot, chem, days, nextDate }, ...loadLogs()];
+        saveLogs(logs);
+        renderLogs();
+        document.getElementById('f-plot').value = '';
+        document.getElementById('f-chem').value = '';
+        showStatusToast('บันทึกข้อมูลการพ่นแล้ว');
+      });
     });
   </script>
 </body>
